@@ -12,9 +12,13 @@ from urllib.request import urlopen
 from pathlib import Path
 
 import yaml
+from functools import cache
 
 from src.chunk import chunk_page, count_tokens
+from src.log import get_logger
 from src.types import Chunk
+
+logger = get_logger(__name__)
 
 SOURCES = Path("data/sources.yaml")
 HANDBOOK = Path("data/raw/handbook")
@@ -29,7 +33,7 @@ def download_missing(sources: dict) -> None:
     files |= {SLIDES / f"{d['name']}.pdf": d["url"] for d in sources["slides"]["decks"]}
     for path, url in files.items():
         if not path.exists():
-            print("downloading", path)
+            logger.info("downloading %s", path)
             with urlopen(url, timeout=60) as response:
                 content = response.read()
             path.parent.mkdir(parents=True, exist_ok=True)
@@ -68,11 +72,13 @@ def load_page(doc: str) -> tuple[str, str]:
     _, front_matter, body = (HANDBOOK / doc).read_text(encoding="utf-8").split("---\n", 2)
     return yaml.safe_load(front_matter)["title"], clean(body)
 
-
+@cache
 def load_chunks() -> list[Chunk]:
     """All chunks of all pages. This is what the search methods will use."""
     pages = yaml.safe_load(SOURCES.read_text())["handbook"]["pages"]
-    return [chunk for doc in pages for chunk in chunk_page(doc, *load_page(doc))]
+    chunks = [chunk for doc in pages for chunk in chunk_page(doc, *load_page(doc))]
+    logger.info("loaded %d pages, cut into %d chunks", len(pages), len(chunks))
+    return chunks
 
 
 if __name__ == "__main__":
