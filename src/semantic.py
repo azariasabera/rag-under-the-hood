@@ -56,19 +56,8 @@ def search(query: str, k: int) -> list[Hit]:
     return find_closest(question_vector, vectors, ids, k)
 
 
-if __name__ == '__main__':
-    import json
-
-    rows = []
-    with open("eval/questions.jsonl", encoding="utf-8") as f:
-        for line in f:
-            if line.strip():                   # skip empty lines
-                rows.append(json.loads(line))  # text -> dictionary]
-    id, question = rows[32]["id"], rows[32]["question"]
-    print(f"{id}: {question}")
-
-    hits = search(question, k=5)
-    for hit in hits:
+if __name__ == "__main__":
+    question = "What is the deadline for submitting the MATB1 certificate?"
+    print(question)
+    for hit in search(question, k=5):
         print(f"{hit.rank}: {hit.id} (score {hit.score:.3f})")
-        print(f"    {next(chunk.text for chunk in load_chunks() if chunk.id == hit.id)}")
-        print()
