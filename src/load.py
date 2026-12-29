@@ -61,8 +61,8 @@ def clean(markdown: str) -> str:
     # 5. Links and images: [text](url) becomes text
     text = re.sub(r"!?\[([^\]]*)\]\([^)]*\)", r"\1", text)
 
-    # 6. Delete style labels at the end of a line:  {.text-danger #red}
-    text = re.sub(r" *\{[#.:][^}\n]*\} *$", "", text, flags=re.MULTILINE)
+    # 6. Delete style labels at the end of a line:  {.text-danger #red}  or  {style="color: red" #red}
+    text = re.sub(r" *\{(?:[#.:]|style=)[^}\n]*\} *$", "", text, flags=re.MULTILINE)
 
     return text
 
