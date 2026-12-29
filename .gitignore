@@ -1,0 +1,12 @@
+# Downloaded data is never committed, only the list of sources
+data/*
+!data/sources.yaml
+
+# Secrets
+.env
+
+# Python
+.venv/
+__pycache__/
+.pytest_cache/
+.ipynb_checkpoints/
