@@ -1,0 +1,72 @@
+# What the collection contains. The files themselves are in data/raw/ (git-ignored).
+
+handbook:
+  site: https://handbook.gitlab.com
+  commit: 3648f36ca0cbccf725678428a8d1e6a5fb123053
+  pages: # local: data/raw/handbook/<page>, in GitLab's repo: content/handbook/<page>
+    - communication/ask-me-anything.md
+    - communication/chat.md
+    - communication/confidentiality-levels.md
+    - engineering/error-budgets/_index.md
+    - engineering/infrastructure-platforms/incident-review/_index.md
+    - engineering/infrastructure-platforms/rate-limiting/_index.md
+    - engineering/releases/monthly-releases/index.md
+    - engineering/releases/patch-releases/index.md
+    - engineering/workflow/reviewer-values.md
+    - finance/accounts-payable/corp-credit-cards.md
+    - finance/expenses.md
+    - finance/travel/_index.md
+    - hiring/candidate-faq/_index.md
+    - hiring/conducting-a-gitlab-interview.md
+    - hiring/interviewing/_index.md
+    - hiring/referral-process.md
+    - hiring/talent-acquisition-framework/internal-hiring-process.md
+    - leadership/effective-delegation.md
+    - leadership/making-decisions.md
+    - leadership/managing-burnout.md
+    - leadership/skip-levels.md
+    - leadership/underperformance.md
+    - legal/anti-corruption-policy.md
+    - legal/policies/gifts-contributions.md
+    - people-group/acceptable-use-policy.md
+    - people-group/general-onboarding/onboarding-buddies.md
+    - people-group/guidance-on-feedback.md
+    - people-group/offboarding/faq.md
+    - people-group/time-off-and-absence/leave-types.md
+    - people-group/time-off-and-absence/time-off-types.md
+    - security/password-guidelines.md
+    - security/policies_and_standards/data-classification-standard.md
+    - security/policies_and_standards/password-standard.md
+    - security/policies_and_standards/token-management-standard.md
+    - security/product-security/vulnerability-management/sla-exceptions.md
+    - security/product-security/vulnerability-management/sla.md
+    - security/security-assurance/governance/phishing.md
+    - security/security-assurance/governance/sec-awareness-training.md
+    - security/security-operations/sirt/sec-incident-response.md
+    - support/on-call/_index.md
+    - support/support-time-off.md
+    - support/workflows/2fa-removal.md
+    - support/workflows/downtime_credits_workflow.md
+    - support/workflows/ticket_lifecycle.md
+    - tools-and-tips/personal-vpn.md
+    - total-rewards/benefits/general-and-entity-benefits/_index.md
+    - total-rewards/benefits/general-and-entity-benefits/bv-benefits-netherlands.md
+    - total-rewards/benefits/general-and-entity-benefits/gitlab-ireland-ltd.md
+    - total-rewards/benefits/general-and-entity-benefits/ltd-benefits-uk.md
+    - total-rewards/benefits/modern-health.md
+    - total-rewards/benefits/parental-leave-toolkit.md
+    - total-rewards/stock-options.md
+
+slides:
+  site: https://ir.gitlab.com
+  decks: # `name` is the file name I used in data/raw/slides/, and it is "deck" in deck#page when describing a slide.
+    - name: q3_fy26
+      url: https://s204.q4cdn.com/984476563/files/doc_financials/2026/q3/GTLB-Q3-FY-2026-Earnings-Slides-Final.pdf
+    - name: q4_fy26
+      url: https://s204.q4cdn.com/984476563/files/doc_financials/2026/q4/GTLB-Q4-FY-2026-Earnings-Slides.pdf
+    - name: q1_fy27
+      url: https://s204.q4cdn.com/984476563/files/doc_financials/2027/q1/GitLab-Q1FY2027-Earnings-Presentation.pdf
+    - name: q2_fy27
+      url: https://s204.q4cdn.com/984476563/files/content_files/GTLB-Q2-FY2027-Earnings-Slides.pdf
+    - name: q3_fy27
+      url: https://s204.q4cdn.com/984476563/files/content_files/GTLB-Q3-FY-2027-Earnings-Slides.pdf
