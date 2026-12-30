@@ -2,6 +2,7 @@
 Answers a question. Search then give the best sources to the LLM, get an answer with citations.
 
 How it works
+0. The router picks where to search: handbook, slides or both. With --route you pick it yourself.
 1. Find the sources. Handbook: the 5 best chunks. Slides: the 5 best pages, as pictures.
    Both: 5 chunks and 3 pages, side by side. We never sort them together, their scores can't be compared.
 2. Write the prompt: the rules, the sources with their ids, the question.
@@ -11,7 +12,7 @@ To retrieve slides I use the visual search (based on the PDF pages as images) in
 the slides.
 
 To run: uv run --env-file .env python -m src.answer "How long is parental leave?"
-        add --route slides or --route both to search the slides
+        add --route handbook, slides or both to skip the router
 """
 
 import argparse
@@ -23,6 +24,10 @@ from pydantic import BaseModel
 
 from src import colbert, llm, visual
 from src.load import SLIDES, load_chunks
+from src.log import get_logger
+from src.router import choose_route
+
+logger = get_logger(__name__)
 
 HOW_MANY = {"handbook": (5, 0), "slides": (0, 5), "both": (5, 3)}  # route: (chunks, pages)
 
@@ -54,6 +59,8 @@ class Result:
     answer: Answer
     retrieved: list[str]  # the ids we gave to the LLM
     reply: llm.Reply  # for the tokens and the time
+    route: str
+    router_reply: llm.Reply | None  # None if we picked the route ourselves
 
 
 def draw_page(page_id: str) -> Image.Image:
@@ -69,7 +76,12 @@ def write_prompt(question: str, chunks: dict[str, str], page_ids: list[str]) -> 
     return PROMPT.format(sources="\n\n".join(sources), question=question)
 
 
-def answer(question: str, route: str = "handbook") -> Result:
+def answer(question: str, route: str | None = None) -> Result:
+    """route: handbook, slides or both. None: the router decides."""
+    router_reply = None
+    if route is None:
+        route, router_reply = choose_route(question)
+
     n_chunks, n_pages = HOW_MANY[route]
     chunk_ids = [hit.id for hit in colbert.search(question, n_chunks)] if n_chunks else []
     page_ids = [hit.id for hit in visual.search(question, n_pages)] if n_pages else []
@@ -79,10 +91,15 @@ def answer(question: str, route: str = "handbook") -> Result:
     images = [draw_page(page_id) for page_id in page_ids]
 
     reply = llm.ask(os.environ["ANSWER_MODEL"], prompt, images, schema=Answer.model_json_schema())
-    return Result(Answer.model_validate_json(reply.text), chunk_ids + page_ids, reply)
+    return Result(Answer.model_validate_json(reply.text), chunk_ids + page_ids, reply, route, router_reply)
 
 
 def show(result: Result) -> None:
+    logger.info("searched: %s", result.route)
+    for name, reply in [("router", result.router_reply), ("answer", result.reply)]:
+        if reply:
+            logger.info("%s: %d tokens in, %d tokens out", name, reply.input_tokens, reply.output_tokens)
+
     if not result.answer.answerable:
         print("Not in the documents.")
     for claim in result.answer.claims:
@@ -92,6 +109,6 @@ def show(result: Result) -> None:
 if __name__ == "__main__":
     parser = argparse.ArgumentParser()
     parser.add_argument("question")
-    parser.add_argument("--route", choices=HOW_MANY, default="handbook")
+    parser.add_argument("--route", choices=HOW_MANY, help="leave out to let the router decide")
     args = parser.parse_args()
     show(answer(args.question, args.route))
