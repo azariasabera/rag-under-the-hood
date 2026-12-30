@@ -1,0 +1,1023 @@
+{
+  "method": "hybrid_colbert",
+  "split": "test",
+  "median_ms": 151.8,
+  "summary": {
+    "all": {
+      "questions": 71,
+      "recall@5": 0.908,
+      "mrr": 0.791
+    },
+    "exact": {
+      "questions": 23,
+      "recall@5": 1.0,
+      "mrr": 0.935
+    },
+    "paraphrase": {
+      "questions": 34,
+      "recall@5": 0.853,
+      "mrr": 0.672
+    },
+    "multi": {
+      "questions": 14,
+      "recall@5": 0.893,
+      "mrr": 0.845
+    }
+  },
+  "questions": [
+    {
+      "id": "q001",
+      "type": "exact",
+      "recall@5": 1.0,
+      "rr": 1.0,
+      "ms": 188.7,
+      "top5": [
+        "security/product-security/vulnerability-management/sla.md#2",
+        "security/product-security/vulnerability-management/sla.md#3",
+        "security/product-security/vulnerability-management/sla.md#18",
+        "security/product-security/vulnerability-management/sla.md#6",
+        "security/product-security/vulnerability-management/sla-exceptions.md#17"
+      ]
+    },
+    {
+      "id": "q002",
+      "type": "exact",
+      "recall@5": 1.0,
+      "rr": 1.0,
+      "ms": 154.8,
+      "top5": [
+        "security/product-security/vulnerability-management/sla.md#3",
+        "security/product-security/vulnerability-management/sla.md#6",
+        "security/product-security/vulnerability-management/sla.md#2",
+        "security/product-security/vulnerability-management/sla.md#13",
+        "security/product-security/vulnerability-management/sla-exceptions.md#17"
+      ]
+    },
+    {
+      "id": "q004",
+      "type": "exact",
+      "recall@5": 1.0,
+      "rr": 1.0,
+      "ms": 168.0,
+      "top5": [
+        "security/policies_and_standards/token-management-standard.md#9",
+        "security/policies_and_standards/token-management-standard.md#5",
+        "security/policies_and_standards/token-management-standard.md#7",
+        "security/policies_and_standards/token-management-standard.md#11",
+        "security/policies_and_standards/token-management-standard.md#13"
+      ]
+    },
+    {
+      "id": "q005",
+      "type": "exact",
+      "recall@5": 1.0,
+      "rr": 0.5,
+      "ms": 111.1,
+      "top5": [
+        "security/policies_and_standards/token-management-standard.md#7",
+        "security/policies_and_standards/token-management-standard.md#9",
+        "security/policies_and_standards/token-management-standard.md#6",
+        "security/policies_and_standards/password-standard.md#8",
+        "security/policies_and_standards/token-management-standard.md#12"
+      ]
+    },
+    {
+      "id": "q007",
+      "type": "exact",
+      "recall@5": 1.0,
+      "rr": 0.5,
+      "ms": 142.7,
+      "top5": [
+        "security/security-assurance/governance/phishing.md#13",
+        "security/security-assurance/governance/phishing.md#1",
+        "security/security-assurance/governance/phishing.md#12",
+        "security/security-assurance/governance/phishing.md#4",
+        "security/security-assurance/governance/phishing.md#2"
+      ]
+    },
+    {
+      "id": "q008",
+      "type": "exact",
+      "recall@5": 1.0,
+      "rr": 1.0,
+      "ms": 156.6,
+      "top5": [
+        "security/security-assurance/governance/phishing.md#18",
+        "security/security-assurance/governance/phishing.md#17",
+        "security/security-assurance/governance/phishing.md#6",
+        "security/security-assurance/governance/phishing.md#11",
+        "security/security-assurance/governance/phishing.md#9"
+      ]
+    },
+    {
+      "id": "q010",
+      "type": "exact",
+      "recall@5": 1.0,
+      "rr": 1.0,
+      "ms": 118.7,
+      "top5": [
+        "security/password-guidelines.md#4",
+        "security/password-guidelines.md#1",
+        "security/password-guidelines.md#3",
+        "security/password-guidelines.md#13",
+        "security/password-guidelines.md#7"
+      ]
+    },
+    {
+      "id": "q011",
+      "type": "exact",
+      "recall@5": 1.0,
+      "rr": 1.0,
+      "ms": 121.1,
+      "top5": [
+        "security/policies_and_standards/data-classification-standard.md#9",
+        "security/policies_and_standards/data-classification-standard.md#5",
+        "security/policies_and_standards/data-classification-standard.md#8",
+        "security/policies_and_standards/data-classification-standard.md#10",
+        "engineering/infrastructure-platforms/incident-review/_index.md#6"
+      ]
+    },
+    {
+      "id": "q012",
+      "type": "exact",
+      "recall@5": 1.0,
+      "rr": 1.0,
+      "ms": 148.9,
+      "top5": [
+        "support/on-call/_index.md#28",
+        "support/on-call/_index.md#29",
+        "support/on-call/_index.md#26",
+        "support/on-call/_index.md#7",
+        "support/on-call/_index.md#1"
+      ]
+    },
+    {
+      "id": "q014",
+      "type": "exact",
+      "recall@5": 1.0,
+      "rr": 1.0,
+      "ms": 182.7,
+      "top5": [
+        "engineering/infrastructure-platforms/incident-review/_index.md#4",
+        "engineering/infrastructure-platforms/incident-review/_index.md#12",
+        "engineering/infrastructure-platforms/incident-review/_index.md#15",
+        "engineering/infrastructure-platforms/incident-review/_index.md#11",
+        "engineering/infrastructure-platforms/incident-review/_index.md#10"
+      ]
+    },
+    {
+      "id": "q015",
+      "type": "exact",
+      "recall@5": 1.0,
+      "rr": 1.0,
+      "ms": 178.0,
+      "top5": [
+        "engineering/infrastructure-platforms/incident-review/_index.md#15",
+        "engineering/infrastructure-platforms/incident-review/_index.md#4",
+        "engineering/infrastructure-platforms/incident-review/_index.md#5",
+        "engineering/infrastructure-platforms/incident-review/_index.md#12",
+        "engineering/infrastructure-platforms/incident-review/_index.md#2"
+      ]
+    },
+    {
+      "id": "q017",
+      "type": "exact",
+      "recall@5": 1.0,
+      "rr": 1.0,
+      "ms": 113.4,
+      "top5": [
+        "engineering/releases/patch-releases/index.md#10",
+        "engineering/releases/patch-releases/index.md#9",
+        "engineering/releases/patch-releases/index.md#8",
+        "engineering/releases/patch-releases/index.md#12",
+        "engineering/releases/patch-releases/index.md#13"
+      ]
+    },
+    {
+      "id": "q018",
+      "type": "exact",
+      "recall@5": 1.0,
+      "rr": 1.0,
+      "ms": 175.2,
+      "top5": [
+        "engineering/releases/patch-releases/index.md#11",
+        "engineering/releases/monthly-releases/index.md#11",
+        "engineering/releases/patch-releases/index.md#13",
+        "engineering/releases/patch-releases/index.md#14",
+        "engineering/releases/patch-releases/index.md#4"
+      ]
+    },
+    {
+      "id": "q020",
+      "type": "exact",
+      "recall@5": 1.0,
+      "rr": 1.0,
+      "ms": 212.7,
+      "top5": [
+        "engineering/error-budgets/_index.md#10",
+        "engineering/error-budgets/_index.md#19",
+        "engineering/error-budgets/_index.md#14",
+        "engineering/error-budgets/_index.md#0",
+        "support/workflows/downtime_credits_workflow.md#3"
+      ]
+    },
+    {
+      "id": "q021",
+      "type": "exact",
+      "recall@5": 1.0,
+      "rr": 0.5,
+      "ms": 196.6,
+      "top5": [
+        "finance/expenses.md#18",
+        "finance/expenses.md#15",
+        "finance/expenses.md#17",
+        "finance/expenses.md#21",
+        "finance/expenses.md#25"
+      ]
+    },
+    {
+      "id": "q022",
+      "type": "exact",
+      "recall@5": 1.0,
+      "rr": 1.0,
+      "ms": 106.6,
+      "top5": [
+        "finance/expenses.md#25",
+        "finance/expenses.md#27",
+        "finance/expenses.md#26",
+        "finance/expenses.md#29",
+        "finance/expenses.md#46"
+      ]
+    },
+    {
+      "id": "q024",
+      "type": "exact",
+      "recall@5": 1.0,
+      "rr": 1.0,
+      "ms": 110.3,
+      "top5": [
+        "finance/expenses.md#42",
+        "finance/expenses.md#5",
+        "finance/expenses.md#6",
+        "total-rewards/benefits/general-and-entity-benefits/_index.md#18",
+        "legal/policies/gifts-contributions.md#6"
+      ]
+    },
+    {
+      "id": "q025",
+      "type": "exact",
+      "recall@5": 1.0,
+      "rr": 1.0,
+      "ms": 138.1,
+      "top5": [
+        "total-rewards/benefits/general-and-entity-benefits/ltd-benefits-uk.md#1",
+        "total-rewards/benefits/general-and-entity-benefits/ltd-benefits-uk.md#4",
+        "total-rewards/benefits/general-and-entity-benefits/ltd-benefits-uk.md#3",
+        "total-rewards/benefits/general-and-entity-benefits/ltd-benefits-uk.md#2",
+        "total-rewards/benefits/general-and-entity-benefits/gitlab-ireland-ltd.md#3"
+      ]
+    },
+    {
+      "id": "q027",
+      "type": "exact",
+      "recall@5": 1.0,
+      "rr": 1.0,
+      "ms": 122.4,
+      "top5": [
+        "total-rewards/benefits/general-and-entity-benefits/ltd-benefits-uk.md#21",
+        "support/workflows/downtime_credits_workflow.md#5",
+        "people-group/time-off-and-absence/time-off-types.md#16",
+        "people-group/time-off-and-absence/time-off-types.md#24",
+        "people-group/offboarding/faq.md#22"
+      ]
+    },
+    {
+      "id": "q028",
+      "type": "exact",
+      "recall@5": 1.0,
+      "rr": 1.0,
+      "ms": 124.7,
+      "top5": [
+        "total-rewards/stock-options.md#6",
+        "total-rewards/stock-options.md#12",
+        "total-rewards/stock-options.md#10",
+        "total-rewards/stock-options.md#8",
+        "total-rewards/stock-options.md#11"
+      ]
+    },
+    {
+      "id": "q030",
+      "type": "exact",
+      "recall@5": 1.0,
+      "rr": 1.0,
+      "ms": 173.8,
+      "top5": [
+        "finance/travel/_index.md#2",
+        "finance/expenses.md#23",
+        "legal/policies/gifts-contributions.md#4",
+        "hiring/candidate-faq/_index.md#18",
+        "people-group/time-off-and-absence/time-off-types.md#8"
+      ]
+    },
+    {
+      "id": "q031",
+      "type": "exact",
+      "recall@5": 1.0,
+      "rr": 1.0,
+      "ms": 167.2,
+      "top5": [
+        "communication/confidentiality-levels.md#10",
+        "communication/confidentiality-levels.md#8",
+        "communication/confidentiality-levels.md#9",
+        "security/security-assurance/governance/sec-awareness-training.md#3",
+        "security/security-operations/sirt/sec-incident-response.md#6"
+      ]
+    },
+    {
+      "id": "q032",
+      "type": "exact",
+      "recall@5": 1.0,
+      "rr": 1.0,
+      "ms": 166.6,
+      "top5": [
+        "support/workflows/downtime_credits_workflow.md#12",
+        "support/workflows/downtime_credits_workflow.md#16",
+        "support/workflows/downtime_credits_workflow.md#5",
+        "support/workflows/downtime_credits_workflow.md#1",
+        "support/workflows/downtime_credits_workflow.md#11"
+      ]
+    },
+    {
+      "id": "q033",
+      "type": "paraphrase",
+      "recall@5": 1.0,
+      "rr": 0.5,
+      "ms": 192.6,
+      "top5": [
+        "hiring/conducting-a-gitlab-interview.md#11",
+        "hiring/conducting-a-gitlab-interview.md#8",
+        "hiring/conducting-a-gitlab-interview.md#10",
+        "hiring/conducting-a-gitlab-interview.md#9",
+        "hiring/conducting-a-gitlab-interview.md#21"
+      ]
+    },
+    {
+      "id": "q034",
+      "type": "paraphrase",
+      "recall@5": 1.0,
+      "rr": 1.0,
+      "ms": 161.9,
+      "top5": [
+        "hiring/conducting-a-gitlab-interview.md#24",
+        "hiring/candidate-faq/_index.md#6",
+        "hiring/conducting-a-gitlab-interview.md#25",
+        "hiring/conducting-a-gitlab-interview.md#27",
+        "hiring/conducting-a-gitlab-interview.md#30"
+      ]
+    },
+    {
+      "id": "q036",
+      "type": "paraphrase",
+      "recall@5": 1.0,
+      "rr": 1.0,
+      "ms": 132.2,
+      "top5": [
+        "hiring/conducting-a-gitlab-interview.md#13",
+        "hiring/referral-process.md#2",
+        "hiring/referral-process.md#0",
+        "hiring/conducting-a-gitlab-interview.md#14",
+        "hiring/conducting-a-gitlab-interview.md#10"
+      ]
+    },
+    {
+      "id": "q037",
+      "type": "paraphrase",
+      "recall@5": 1.0,
+      "rr": 1.0,
+      "ms": 192.1,
+      "top5": [
+        "hiring/candidate-faq/_index.md#12",
+        "hiring/referral-process.md#4",
+        "hiring/interviewing/_index.md#4",
+        "hiring/talent-acquisition-framework/internal-hiring-process.md#13",
+        "hiring/candidate-faq/_index.md#11"
+      ]
+    },
+    {
+      "id": "q039",
+      "type": "paraphrase",
+      "recall@5": 1.0,
+      "rr": 0.5,
+      "ms": 178.2,
+      "top5": [
+        "security/security-assurance/governance/phishing.md#21",
+        "hiring/referral-process.md#13",
+        "hiring/referral-process.md#0",
+        "security/security-assurance/governance/phishing.md#22",
+        "people-group/general-onboarding/onboarding-buddies.md#7"
+      ]
+    },
+    {
+      "id": "q040",
+      "type": "paraphrase",
+      "recall@5": 1.0,
+      "rr": 0.25,
+      "ms": 175.6,
+      "top5": [
+        "hiring/referral-process.md#0",
+        "hiring/referral-process.md#1",
+        "people-group/guidance-on-feedback.md#13",
+        "hiring/referral-process.md#9",
+        "people-group/guidance-on-feedback.md#14"
+      ]
+    },
+    {
+      "id": "q042",
+      "type": "paraphrase",
+      "recall@5": 0.0,
+      "rr": 0,
+      "ms": 122.9,
+      "top5": [
+        "support/support-time-off.md#15",
+        "people-group/time-off-and-absence/leave-types.md#11",
+        "support/support-time-off.md#30",
+        "support/support-time-off.md#18",
+        "support/support-time-off.md#16"
+      ]
+    },
+    {
+      "id": "q043",
+      "type": "paraphrase",
+      "recall@5": 1.0,
+      "rr": 1.0,
+      "ms": 167.0,
+      "top5": [
+        "people-group/time-off-and-absence/time-off-types.md#10",
+        "people-group/time-off-and-absence/time-off-types.md#7",
+        "total-rewards/benefits/general-and-entity-benefits/ltd-benefits-uk.md#29",
+        "support/support-time-off.md#18",
+        "people-group/time-off-and-absence/leave-types.md#2"
+      ]
+    },
+    {
+      "id": "q044",
+      "type": "paraphrase",
+      "recall@5": 1.0,
+      "rr": 0.25,
+      "ms": 176.7,
+      "top5": [
+        "people-group/time-off-and-absence/time-off-types.md#28",
+        "people-group/time-off-and-absence/time-off-types.md#27",
+        "people-group/offboarding/faq.md#22",
+        "people-group/time-off-and-absence/time-off-types.md#30",
+        "support/support-time-off.md#8"
+      ]
+    },
+    {
+      "id": "q046",
+      "type": "paraphrase",
+      "recall@5": 1.0,
+      "rr": 1.0,
+      "ms": 170.4,
+      "top5": [
+        "people-group/time-off-and-absence/leave-types.md#9",
+        "people-group/time-off-and-absence/leave-types.md#8",
+        "total-rewards/benefits/parental-leave-toolkit.md#1",
+        "total-rewards/benefits/parental-leave-toolkit.md#4",
+        "total-rewards/benefits/general-and-entity-benefits/ltd-benefits-uk.md#21"
+      ]
+    },
+    {
+      "id": "q047",
+      "type": "paraphrase",
+      "recall@5": 1.0,
+      "rr": 0.5,
+      "ms": 151.8,
+      "top5": [
+        "total-rewards/stock-options.md#19",
+        "people-group/time-off-and-absence/leave-types.md#20",
+        "total-rewards/stock-options.md#5",
+        "total-rewards/stock-options.md#26",
+        "total-rewards/stock-options.md#20"
+      ]
+    },
+    {
+      "id": "q049",
+      "type": "paraphrase",
+      "recall@5": 1.0,
+      "rr": 1.0,
+      "ms": 144.2,
+      "top5": [
+        "people-group/offboarding/faq.md#9",
+        "people-group/acceptable-use-policy.md#16",
+        "people-group/offboarding/faq.md#30",
+        "people-group/acceptable-use-policy.md#13",
+        "people-group/acceptable-use-policy.md#14"
+      ]
+    },
+    {
+      "id": "q050",
+      "type": "paraphrase",
+      "recall@5": 1.0,
+      "rr": 1.0,
+      "ms": 123.7,
+      "top5": [
+        "people-group/offboarding/faq.md#1",
+        "support/support-time-off.md#11",
+        "people-group/offboarding/faq.md#4",
+        "people-group/offboarding/faq.md#13",
+        "support/support-time-off.md#18"
+      ]
+    },
+    {
+      "id": "q052",
+      "type": "paraphrase",
+      "recall@5": 1.0,
+      "rr": 1.0,
+      "ms": 128.2,
+      "top5": [
+        "total-rewards/benefits/modern-health.md#2",
+        "total-rewards/benefits/modern-health.md#3",
+        "total-rewards/benefits/modern-health.md#5",
+        "people-group/time-off-and-absence/time-off-types.md#13",
+        "leadership/skip-levels.md#2"
+      ]
+    },
+    {
+      "id": "q053",
+      "type": "paraphrase",
+      "recall@5": 1.0,
+      "rr": 1.0,
+      "ms": 145.0,
+      "top5": [
+        "total-rewards/benefits/modern-health.md#8",
+        "total-rewards/benefits/general-and-entity-benefits/_index.md#2",
+        "total-rewards/benefits/modern-health.md#6",
+        "total-rewards/benefits/general-and-entity-benefits/ltd-benefits-uk.md#6",
+        "total-rewards/benefits/modern-health.md#7"
+      ]
+    },
+    {
+      "id": "q054",
+      "type": "paraphrase",
+      "recall@5": 1.0,
+      "rr": 1.0,
+      "ms": 119.7,
+      "top5": [
+        "total-rewards/benefits/general-and-entity-benefits/_index.md#11",
+        "finance/expenses.md#22",
+        "finance/accounts-payable/corp-credit-cards.md#6",
+        "total-rewards/stock-options.md#21",
+        "total-rewards/benefits/general-and-entity-benefits/ltd-benefits-uk.md#8"
+      ]
+    },
+    {
+      "id": "q056",
+      "type": "paraphrase",
+      "recall@5": 1.0,
+      "rr": 1.0,
+      "ms": 154.5,
+      "top5": [
+        "total-rewards/stock-options.md#9",
+        "total-rewards/stock-options.md#10",
+        "total-rewards/stock-options.md#11",
+        "total-rewards/stock-options.md#6",
+        "total-rewards/benefits/general-and-entity-benefits/ltd-benefits-uk.md#12"
+      ]
+    },
+    {
+      "id": "q057",
+      "type": "paraphrase",
+      "recall@5": 1.0,
+      "rr": 1.0,
+      "ms": 130.1,
+      "top5": [
+        "leadership/making-decisions.md#3",
+        "leadership/making-decisions.md#7",
+        "leadership/making-decisions.md#2",
+        "leadership/making-decisions.md#1",
+        "leadership/making-decisions.md#5"
+      ]
+    },
+    {
+      "id": "q059",
+      "type": "paraphrase",
+      "recall@5": 1.0,
+      "rr": 0.3333333333333333,
+      "ms": 149.0,
+      "top5": [
+        "total-rewards/benefits/general-and-entity-benefits/bv-benefits-netherlands.md#7",
+        "support/support-time-off.md#0",
+        "leadership/managing-burnout.md#4",
+        "support/on-call/_index.md#16",
+        "support/support-time-off.md#7"
+      ]
+    },
+    {
+      "id": "q060",
+      "type": "paraphrase",
+      "recall@5": 1.0,
+      "rr": 1.0,
+      "ms": 141.1,
+      "top5": [
+        "finance/travel/_index.md#12",
+        "finance/travel/_index.md#13",
+        "people-group/acceptable-use-policy.md#20",
+        "security/password-guidelines.md#24",
+        "security/password-guidelines.md#2"
+      ]
+    },
+    {
+      "id": "q062",
+      "type": "paraphrase",
+      "recall@5": 1.0,
+      "rr": 1.0,
+      "ms": 223.1,
+      "top5": [
+        "finance/expenses.md#29",
+        "finance/expenses.md#26",
+        "finance/expenses.md#37",
+        "finance/expenses.md#25",
+        "finance/expenses.md#28"
+      ]
+    },
+    {
+      "id": "q063",
+      "type": "paraphrase",
+      "recall@5": 1.0,
+      "rr": 0.3333333333333333,
+      "ms": 127.6,
+      "top5": [
+        "tools-and-tips/personal-vpn.md#1",
+        "tools-and-tips/personal-vpn.md#2",
+        "finance/expenses.md#71",
+        "tools-and-tips/personal-vpn.md#4",
+        "tools-and-tips/personal-vpn.md#3"
+      ]
+    },
+    {
+      "id": "q064",
+      "type": "paraphrase",
+      "recall@5": 1.0,
+      "rr": 1.0,
+      "ms": 150.5,
+      "top5": [
+        "finance/expenses.md#48",
+        "finance/expenses.md#63",
+        "finance/expenses.md#44",
+        "people-group/offboarding/faq.md#30",
+        "finance/expenses.md#46"
+      ]
+    },
+    {
+      "id": "q066",
+      "type": "paraphrase",
+      "recall@5": 1.0,
+      "rr": 0.5,
+      "ms": 118.2,
+      "top5": [
+        "finance/accounts-payable/corp-credit-cards.md#1",
+        "finance/expenses.md#73",
+        "finance/accounts-payable/corp-credit-cards.md#23",
+        "finance/accounts-payable/corp-credit-cards.md#26",
+        "finance/expenses.md#5"
+      ]
+    },
+    {
+      "id": "q067",
+      "type": "paraphrase",
+      "recall@5": 1.0,
+      "rr": 1.0,
+      "ms": 188.4,
+      "top5": [
+        "security/password-guidelines.md#5",
+        "security/password-guidelines.md#22",
+        "security/security-assurance/governance/phishing.md#16",
+        "security/security-assurance/governance/phishing.md#11",
+        "security/security-assurance/governance/phishing.md#12"
+      ]
+    },
+    {
+      "id": "q069",
+      "type": "paraphrase",
+      "recall@5": 1.0,
+      "rr": 1.0,
+      "ms": 126.9,
+      "top5": [
+        "security/security-assurance/governance/phishing.md#14",
+        "security/security-assurance/governance/phishing.md#20",
+        "security/security-assurance/governance/phishing.md#12",
+        "security/security-assurance/governance/phishing.md#13",
+        "security/security-assurance/governance/phishing.md#11"
+      ]
+    },
+    {
+      "id": "q070",
+      "type": "paraphrase",
+      "recall@5": 1.0,
+      "rr": 1.0,
+      "ms": 193.5,
+      "top5": [
+        "security/security-assurance/governance/phishing.md#20",
+        "finance/accounts-payable/corp-credit-cards.md#2",
+        "legal/policies/gifts-contributions.md#6",
+        "finance/accounts-payable/corp-credit-cards.md#10",
+        "finance/expenses.md#56"
+      ]
+    },
+    {
+      "id": "q072",
+      "type": "paraphrase",
+      "recall@5": 1.0,
+      "rr": 1.0,
+      "ms": 162.9,
+      "top5": [
+        "security/policies_and_standards/data-classification-standard.md#12",
+        "people-group/time-off-and-absence/time-off-types.md#18",
+        "communication/confidentiality-levels.md#7",
+        "communication/confidentiality-levels.md#8",
+        "communication/confidentiality-levels.md#9"
+      ]
+    },
+    {
+      "id": "q073",
+      "type": "paraphrase",
+      "recall@5": 0.0,
+      "rr": 0.14285714285714285,
+      "ms": 145.9,
+      "top5": [
+        "support/workflows/downtime_credits_workflow.md#16",
+        "support/workflows/downtime_credits_workflow.md#17",
+        "support/workflows/downtime_credits_workflow.md#3",
+        "engineering/infrastructure-platforms/incident-review/_index.md#5",
+        "engineering/error-budgets/_index.md#1"
+      ]
+    },
+    {
+      "id": "q074",
+      "type": "paraphrase",
+      "recall@5": 0.0,
+      "rr": 0,
+      "ms": 137.6,
+      "top5": [
+        "support/workflows/downtime_credits_workflow.md#17",
+        "support/workflows/downtime_credits_workflow.md#3",
+        "support/on-call/_index.md#24",
+        "engineering/infrastructure-platforms/incident-review/_index.md#8",
+        "support/on-call/_index.md#17"
+      ]
+    },
+    {
+      "id": "q076",
+      "type": "paraphrase",
+      "recall@5": 1.0,
+      "rr": 0.3333333333333333,
+      "ms": 133.1,
+      "top5": [
+        "engineering/workflow/reviewer-values.md#10",
+        "engineering/workflow/reviewer-values.md#7",
+        "engineering/workflow/reviewer-values.md#2",
+        "engineering/workflow/reviewer-values.md#4",
+        "engineering/workflow/reviewer-values.md#13"
+      ]
+    },
+    {
+      "id": "q077",
+      "type": "paraphrase",
+      "recall@5": 1.0,
+      "rr": 0.2,
+      "ms": 132.7,
+      "top5": [
+        "support/workflows/2fa-removal.md#0",
+        "support/workflows/2fa-removal.md#8",
+        "support/workflows/2fa-removal.md#9",
+        "support/workflows/2fa-removal.md#6",
+        "support/workflows/2fa-removal.md#1"
+      ]
+    },
+    {
+      "id": "q079",
+      "type": "paraphrase",
+      "recall@5": 0.0,
+      "rr": 0,
+      "ms": 99.1,
+      "top5": [
+        "security/security-assurance/governance/phishing.md#0",
+        "support/on-call/_index.md#1",
+        "security/security-assurance/governance/sec-awareness-training.md#9",
+        "hiring/interviewing/_index.md#4",
+        "people-group/time-off-and-absence/leave-types.md#11"
+      ]
+    },
+    {
+      "id": "q080",
+      "type": "paraphrase",
+      "recall@5": 0.0,
+      "rr": 0,
+      "ms": 178.8,
+      "top5": [
+        "legal/policies/gifts-contributions.md#5",
+        "engineering/infrastructure-platforms/incident-review/_index.md#10",
+        "people-group/time-off-and-absence/time-off-types.md#10",
+        "people-group/time-off-and-absence/time-off-types.md#7",
+        "legal/anti-corruption-policy.md#13"
+      ]
+    },
+    {
+      "id": "q081",
+      "type": "multi",
+      "recall@5": 1.0,
+      "rr": 1.0,
+      "ms": 222.7,
+      "top5": [
+        "total-rewards/benefits/general-and-entity-benefits/bv-benefits-netherlands.md#13",
+        "total-rewards/benefits/general-and-entity-benefits/ltd-benefits-uk.md#18",
+        "total-rewards/benefits/general-and-entity-benefits/gitlab-ireland-ltd.md#18",
+        "finance/expenses.md#57",
+        "total-rewards/benefits/general-and-entity-benefits/bv-benefits-netherlands.md#7"
+      ]
+    },
+    {
+      "id": "q082",
+      "type": "multi",
+      "recall@5": 1.0,
+      "rr": 1.0,
+      "ms": 182.2,
+      "top5": [
+        "total-rewards/benefits/general-and-entity-benefits/ltd-benefits-uk.md#12",
+        "total-rewards/benefits/general-and-entity-benefits/ltd-benefits-uk.md#9",
+        "total-rewards/benefits/general-and-entity-benefits/ltd-benefits-uk.md#13",
+        "total-rewards/benefits/general-and-entity-benefits/bv-benefits-netherlands.md#8",
+        "total-rewards/benefits/general-and-entity-benefits/ltd-benefits-uk.md#16"
+      ]
+    },
+    {
+      "id": "q084",
+      "type": "multi",
+      "recall@5": 1.0,
+      "rr": 1.0,
+      "ms": 164.5,
+      "top5": [
+        "total-rewards/benefits/general-and-entity-benefits/gitlab-ireland-ltd.md#1",
+        "total-rewards/benefits/general-and-entity-benefits/ltd-benefits-uk.md#1",
+        "total-rewards/benefits/general-and-entity-benefits/ltd-benefits-uk.md#3",
+        "total-rewards/benefits/general-and-entity-benefits/ltd-benefits-uk.md#4",
+        "total-rewards/benefits/general-and-entity-benefits/ltd-benefits-uk.md#2"
+      ]
+    },
+    {
+      "id": "q085",
+      "type": "multi",
+      "recall@5": 1.0,
+      "rr": 1.0,
+      "ms": 135.3,
+      "top5": [
+        "total-rewards/benefits/general-and-entity-benefits/ltd-benefits-uk.md#8",
+        "total-rewards/benefits/general-and-entity-benefits/gitlab-ireland-ltd.md#8",
+        "total-rewards/benefits/general-and-entity-benefits/ltd-benefits-uk.md#12",
+        "total-rewards/benefits/general-and-entity-benefits/ltd-benefits-uk.md#3",
+        "total-rewards/benefits/general-and-entity-benefits/gitlab-ireland-ltd.md#5"
+      ]
+    },
+    {
+      "id": "q087",
+      "type": "multi",
+      "recall@5": 1.0,
+      "rr": 1.0,
+      "ms": 131.7,
+      "top5": [
+        "finance/expenses.md#46",
+        "finance/expenses.md#44",
+        "finance/expenses.md#45",
+        "people-group/time-off-and-absence/time-off-types.md#10",
+        "finance/expenses.md#63"
+      ]
+    },
+    {
+      "id": "q088",
+      "type": "multi",
+      "recall@5": 1.0,
+      "rr": 1.0,
+      "ms": 120.7,
+      "top5": [
+        "finance/expenses.md#30",
+        "finance/expenses.md#38",
+        "finance/expenses.md#45",
+        "finance/expenses.md#62",
+        "finance/expenses.md#31"
+      ]
+    },
+    {
+      "id": "q090",
+      "type": "multi",
+      "recall@5": 0.5,
+      "rr": 0.25,
+      "ms": 214.3,
+      "top5": [
+        "finance/accounts-payable/corp-credit-cards.md#0",
+        "finance/expenses.md#7",
+        "finance/expenses.md#5",
+        "finance/expenses.md#68",
+        "finance/accounts-payable/corp-credit-cards.md#8"
+      ]
+    },
+    {
+      "id": "q091",
+      "type": "multi",
+      "recall@5": 1.0,
+      "rr": 1.0,
+      "ms": 224.1,
+      "top5": [
+        "engineering/infrastructure-platforms/incident-review/_index.md#15",
+        "engineering/infrastructure-platforms/incident-review/_index.md#9",
+        "engineering/infrastructure-platforms/incident-review/_index.md#5",
+        "engineering/infrastructure-platforms/incident-review/_index.md#8",
+        "engineering/infrastructure-platforms/incident-review/_index.md#6"
+      ]
+    },
+    {
+      "id": "q092",
+      "type": "multi",
+      "recall@5": 0.5,
+      "rr": 0.3333333333333333,
+      "ms": 166.0,
+      "top5": [
+        "people-group/time-off-and-absence/time-off-types.md#25",
+        "people-group/time-off-and-absence/leave-types.md#19",
+        "people-group/time-off-and-absence/time-off-types.md#21",
+        "people-group/time-off-and-absence/time-off-types.md#23",
+        "people-group/time-off-and-absence/time-off-types.md#17"
+      ]
+    },
+    {
+      "id": "q094",
+      "type": "multi",
+      "recall@5": 0.5,
+      "rr": 0.25,
+      "ms": 127.3,
+      "top5": [
+        "support/workflows/downtime_credits_workflow.md#9",
+        "support/workflows/downtime_credits_workflow.md#14",
+        "support/workflows/downtime_credits_workflow.md#13",
+        "support/workflows/downtime_credits_workflow.md#6",
+        "support/workflows/downtime_credits_workflow.md#16"
+      ]
+    },
+    {
+      "id": "q095",
+      "type": "multi",
+      "recall@5": 1.0,
+      "rr": 1.0,
+      "ms": 139.6,
+      "top5": [
+        "engineering/releases/patch-releases/index.md#8",
+        "engineering/releases/patch-releases/index.md#6",
+        "engineering/releases/patch-releases/index.md#12",
+        "engineering/releases/patch-releases/index.md#11",
+        "engineering/releases/patch-releases/index.md#7"
+      ]
+    },
+    {
+      "id": "q097",
+      "type": "multi",
+      "recall@5": 1.0,
+      "rr": 1.0,
+      "ms": 158.8,
+      "top5": [
+        "hiring/conducting-a-gitlab-interview.md#21",
+        "hiring/conducting-a-gitlab-interview.md#20",
+        "hiring/conducting-a-gitlab-interview.md#23",
+        "people-group/guidance-on-feedback.md#9",
+        "hiring/conducting-a-gitlab-interview.md#22"
+      ]
+    },
+    {
+      "id": "q098",
+      "type": "multi",
+      "recall@5": 1.0,
+      "rr": 1.0,
+      "ms": 178.0,
+      "top5": [
+        "support/workflows/ticket_lifecycle.md#1",
+        "support/workflows/ticket_lifecycle.md#6",
+        "support/workflows/ticket_lifecycle.md#7",
+        "support/workflows/ticket_lifecycle.md#14",
+        "support/workflows/ticket_lifecycle.md#13"
+      ]
+    },
+    {
+      "id": "q100",
+      "type": "multi",
+      "recall@5": 1.0,
+      "rr": 1.0,
+      "ms": 162.8,
+      "top5": [
+        "hiring/referral-process.md#4",
+        "hiring/referral-process.md#6",
+        "hiring/referral-process.md#7",
+        "hiring/referral-process.md#9",
+        "hiring/referral-process.md#8"
+      ]
+    }
+  ]
+}
