@@ -1,0 +1,14 @@
+# Weaviate, the vector database we compare our own search with.
+#   docker compose up -d
+#   docker compose down (delete its data but src/weaviate_store.py fills it again in seconds)
+services:
+  weaviate:
+    image: cr.weaviate.io/semitechnologies/weaviate:1.41.3
+    command: ["--host", "0.0.0.0", "--port", "8080", "--scheme", "http"]
+    ports: # 127.0.0.1: only this computer can reach it, because there is no password
+      - "127.0.0.1:8080:8080"
+      - "127.0.0.1:50051:50051"
+    environment:
+      AUTHENTICATION_ANONYMOUS_ACCESS_ENABLED: "true"
+      PERSISTENCE_DATA_PATH: /var/lib/weaviate
+      CLUSTER_HOSTNAME: node1
