@@ -93,7 +93,7 @@ Each search method is one short file in [src/](src/). The scores for every quest
 | ColBERT on text | [answerai-colbert-small-v1](https://huggingface.co/answerdotai/answerai-colbert-small-v1) |
 | ColBERT on slide pictures | [colmodernvbert](https://huggingface.co/ModernVBERT/colmodernvbert) |
 
-The first three run on my laptop. The picture model needs a GPU, so [this notebook](notebooks/02_encode_slides_colab.ipynb) runs it on Colab. It encodes the slides and also the slide questions, because a question and a page can only be compared if the same model encoded both. The search itself runs on my laptop.
+The first three run on my laptop. The picture model needs a GPU, so [this notebook](notebooks/encode_slides_colab.ipynb) runs it on Colab. It encodes the slides and also the slide questions, because a question and a page can only be compared if the same model encoded both. The search itself runs on my laptop.
 
 ## Next
 

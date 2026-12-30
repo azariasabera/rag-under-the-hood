@@ -6,7 +6,7 @@ How it works
 2. The model cuts the image into small patches and gives a table: one row of 128 numbers per patch.
 3. A question becomes a table too, one row per token. So maxsim from colbert.py can compare them.
 
-Steps 1 and 2 need a GPU, so they run on Colab: see notebooks/02_encode_slides_colab.ipynb
+Steps 1 and 2 need a GPU, so they run on Colab: see notebooks/encode_slides_colab.ipynb
 The search at the bottom runs on my laptop, with the saved tables in data/cache/slides/.
 """
 
