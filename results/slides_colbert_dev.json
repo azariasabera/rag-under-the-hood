@@ -1,0 +1,136 @@
+{
+  "method": "slides_colbert",
+  "split": "dev",
+  "median_ms": 202.10000000000002,
+  "summary": {
+    "all": {
+      "questions": 8,
+      "recall@5": 0.75,
+      "mrr": 0.588
+    },
+    "slide_text": {
+      "questions": 4,
+      "recall@5": 1.0,
+      "mrr": 0.8
+    },
+    "slide_visual": {
+      "questions": 4,
+      "recall@5": 0.5,
+      "mrr": 0.375
+    }
+  },
+  "questions": [
+    {
+      "id": "q103",
+      "type": "slide_text",
+      "recall@5": 1.0,
+      "rr": 1.0,
+      "ms": 206.9,
+      "top5": [
+        "q3_fy27#21",
+        "q3_fy27#23",
+        "q2_fy27#16",
+        "q3_fy27#33",
+        "q3_fy27#31"
+      ]
+    },
+    {
+      "id": "q106",
+      "type": "slide_text",
+      "recall@5": 1.0,
+      "rr": 1.0,
+      "ms": 214.4,
+      "top5": [
+        "q1_fy27#8",
+        "q2_fy27#4",
+        "q2_fy27#17",
+        "q1_fy27#9",
+        "q3_fy27#11"
+      ]
+    },
+    {
+      "id": "q109",
+      "type": "slide_text",
+      "recall@5": 1.0,
+      "rr": 0.2,
+      "ms": 210.6,
+      "top5": [
+        "q1_fy27#3",
+        "q1_fy27#16",
+        "q4_fy26#27",
+        "q2_fy27#16",
+        "q1_fy27#22"
+      ]
+    },
+    {
+      "id": "q113",
+      "type": "slide_text",
+      "recall@5": 1.0,
+      "rr": 1.0,
+      "ms": 175.6,
+      "top5": [
+        "q2_fy27#9",
+        "q3_fy27#14",
+        "q3_fy27#4",
+        "q3_fy27#23",
+        "q2_fy27#3"
+      ]
+    },
+    {
+      "id": "q118",
+      "type": "slide_visual",
+      "recall@5": 0.0,
+      "rr": 0,
+      "ms": 175.6,
+      "top5": [
+        "q2_fy27#9",
+        "q3_fy27#23",
+        "q2_fy27#16",
+        "q3_fy27#4",
+        "q1_fy27#3"
+      ]
+    },
+    {
+      "id": "q121",
+      "type": "slide_visual",
+      "recall@5": 0.0,
+      "rr": 0,
+      "ms": 190.8,
+      "top5": [
+        "q3_fy26#19",
+        "q3_fy27#34",
+        "q4_fy26#21",
+        "q3_fy27#21",
+        "q2_fy27#27"
+      ]
+    },
+    {
+      "id": "q124",
+      "type": "slide_visual",
+      "recall@5": 1.0,
+      "rr": 0.5,
+      "ms": 197.3,
+      "top5": [
+        "q3_fy27#11",
+        "q3_fy26#8",
+        "q3_fy26#14",
+        "q4_fy26#15",
+        "q1_fy27#4"
+      ]
+    },
+    {
+      "id": "q128",
+      "type": "slide_visual",
+      "recall@5": 1.0,
+      "rr": 1.0,
+      "ms": 224.1,
+      "top5": [
+        "q2_fy27#14",
+        "q2_fy27#20",
+        "q3_fy27#27",
+        "q3_fy27#13",
+        "q2_fy27#15"
+      ]
+    }
+  ]
+}

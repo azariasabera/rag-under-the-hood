@@ -6,7 +6,8 @@ How it works
 2. The model cuts the image into small patches and gives a table: one row of 128 numbers per patch.
 3. A question becomes a table too, one row per token. So maxsim from colbert.py can compare them.
 
-This needs a GPU, so it runs on Colab: see notebooks/02_encode_slides_colab.ipynb
+Steps 1 and 2 need a GPU, so they run on Colab: see notebooks/02_encode_slides_colab.ipynb
+The search at the bottom runs on my laptop, with the saved tables in data/cache/slides/.
 """
 
 import json
@@ -18,7 +19,9 @@ import pypdfium2
 from PIL import Image
 from sentence_transformers import MultiVectorEncoder
 
+from src.colbert import maxsim
 from src.log import get_logger
+from src.types import Hit
 
 logger = get_logger(__name__)
 
@@ -26,6 +29,7 @@ MODEL = "ModernVBERT/colmodernvbert"
 IMAGE_WIDTH = 2048  # the model resizes every page to this width, so we draw it that sharp
 BATCH_SIZE = 4  # pages at once. Lower it if the GPU runs out of memory
 QUESTIONS = Path("eval/questions.jsonl")
+TABLES = Path("data/cache/slides")  # the files I copied from Google Drive
 
 
 @cache
@@ -85,9 +89,41 @@ def encode_deck(pdf_path: Path, folder: Path) -> None:
     save_tables(path, list(images), encode_images(list(images.values())))
 
 
-def encode_slide_questions(folder: Path) -> None:
-    """Encode the slide questions too, so my laptop never needs this model."""
+def load_slide_questions() -> dict[str, str]:
+    """From question id to question, only the ones about slides."""
     questions = [json.loads(line) for line in QUESTIONS.read_text(encoding="utf-8").splitlines()]
-    slides = [q for q in questions if q["type"] in ("slide_text", "slide_visual")]
-    tables = encode_questions([q["question"] for q in slides])
-    save_tables(folder / "questions.npz", [q["id"] for q in slides], tables)
+    return {q["id"]: q["question"] for q in questions if q["type"] in ("slide_text", "slide_visual")}
+
+
+def encode_slide_questions(folder: Path) -> None:
+    """Encode the slide questions too, so the evaluation doesn't need this model on my laptop."""
+    questions = load_slide_questions()
+    save_tables(folder / "questions.npz", list(questions), encode_questions(list(questions.values())))
+
+
+@cache
+def load_index() -> dict[str, np.ndarray]:
+    """From page id to its table, for all decks. Back to float32: computing with float16 is slow."""
+    index = {}
+    for path in sorted(TABLES.glob("q?_fy??.npz")):
+        for page_id, table in load_tables(path).items():
+            index[page_id] = table.astype(np.float32)
+    return index
+
+
+@cache
+def load_saved_questions() -> dict[str, np.ndarray]:
+    """From question (the text) to its table."""
+    tables = load_tables(TABLES / "questions.npz")
+    return {text: tables[id].astype(np.float32) for id, text in load_slide_questions().items()}
+
+
+def search(query: str, k: int) -> list[Hit]:
+    """Score all pages with maxsim. Only a question that isn't saved needs the model."""
+    question = load_saved_questions().get(query)
+    if question is None:
+        question = encode_questions([query])[0].astype(np.float32)
+
+    pairs = [(float(maxsim(question, table)), page_id) for page_id, table in load_index().items()]
+    pairs.sort(key=lambda pair: pair[0], reverse=True)  # highest score first
+    return [Hit(id=page_id, score=score, rank=rank) for rank, (score, page_id) in enumerate(pairs[:k], start=1)]
