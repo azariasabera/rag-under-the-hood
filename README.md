@@ -2,11 +2,11 @@
 
 I wanted to understand what happens inside a RAG system, so I built the search part without a search library (the models are pretrained) and measured each method on the same questions.
 
-**Status:** text search is built and measured. Searching slides and generating answers come next.
+**Status:** search over text and slides is built and measured. Generating answers comes next.
 
-**Data:** 52 pages of the [GitLab handbook](https://handbook.gitlab.com), split by heading into 1,106 chunks.
+**Data:** 52 pages of the [GitLab handbook](https://handbook.gitlab.com), split by heading into 1,106 chunks, and 5 of GitLab's quarterly [investor slide decks](https://ir.gitlab.com) (169 pages).
 
-## Results
+## Results: handbook
 
 71 test questions, top 5 results, on a laptop without a GPU.
 
@@ -47,9 +47,27 @@ Recall@5 by type of question:
 
 **My choice here is ColBERT alone:** the best recall, in under 0.1 seconds. The price is storage: 30 MB of vectors instead of 1.7 MB.
 
+## Results: slides
+
+From the slides I prepared 22 test questions. 11 of them were from the pictures (like a chart) and some were from the text. So I explored whether it is better to search a slide as a picture, or to take its text out and search that.
+
+| Method | Recall@5, text | Recall@5, picture | MRR, text | MRR, picture |
+|---|---|---|---|---|
+| Text: BM25 | 0.818 | 0.545 | 0.677 | 0.580 |
+| Text: semantic | 0.727 | 0.636 | 0.661 | 0.576 |
+| Text: hybrid | 0.727 | 0.818 | 0.682 | 0.653 |
+| Text: ColBERT | 0.727 | 0.727 | 0.742 | 0.552 |
+| **Pictures: ColBERT on image patches** | 0.727 | 0.818 | 0.619 | 0.591 |
+
+*Text: the answer is in the slide's text (11 questions). Picture: the answer is only visible in the picture (11 questions).*
+
+**Pictures did not beat text at finding the right page.** I expected them to win on charts. But a chart page still has a title, like "Run-Rate Revenue", and it seems enough to find it. The number itself is missing from the text, so I expect pictures to matter more in the next step, when an LLM has to read the answer.
+
+
 ## What these numbers don't prove
 
 - 71 questions is a small test. ColBERT beat semantic search on 6 questions and lost on 3, which could be chance. Hybrid lost to semantic search on 6 and won on 3, so that gap is not certain either.
+- 22 slide questions is even smaller: one question changes a column of 11 by 0.09. Pictures and text also use different models, so this compares two whole approaches.
 - The paraphrased questions avoid the page's own words on purpose. That is hard on BM25, and it pulls hybrid down too.
 - The questions were drafted with an LLM. A script checked that each supporting quote is in the cited section.
 - For 2 of the 71 questions, no method finds the right section in its top 5. One is *"Do we name the person who caused an outage?"*. The answer is on a page about "blameless incident reviews", which never uses the word "outage".
@@ -66,12 +84,23 @@ uv run python -m src.eval.run --method hybrid                # scores on the tun
 
 Each search method is one short file in [src/](src/). The scores for every question are in [results/](results/).
 
+## Models I used
+
+| Used for | Model |
+|---|---|
+| Semantic search (bi-encoder) | [bge-small-en-v1.5](https://huggingface.co/BAAI/bge-small-en-v1.5) |
+| Reranking (cross-encoder) | [ms-marco-MiniLM-L6-v2](https://huggingface.co/cross-encoder/ms-marco-MiniLM-L6-v2) |
+| ColBERT on text | [answerai-colbert-small-v1](https://huggingface.co/answerdotai/answerai-colbert-small-v1) |
+| ColBERT on slide pictures | [colmodernvbert](https://huggingface.co/ModernVBERT/colmodernvbert) |
+
+The first three run on my laptop. The picture model needs a GPU, so [this notebook](notebooks/02_encode_slides_colab.ipynb) runs it on Colab. It encodes the slides and also the slide questions, because a question and a page can only be compared if the same model encoded both. The search itself runs on my laptop.
+
 ## Next
 
-- [ ] Slides: does searching page images beat extracting their text?
+- [ ] Pick handbook or slides for each question
 - [ ] Answers with citations, and a check that the citations are right
 - [ ] Make the search available to other AI tools through MCP
 
 ## Data and license
 
-The handbook is published by GitLab under [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/). It is not stored here: a script downloads it. This project is not affiliated with GitLab.
+The handbook is published by GitLab under [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/). The slides are copyright GitLab Inc. Neither is stored here: a script downloads both. This project is not affiliated with GitLab.
