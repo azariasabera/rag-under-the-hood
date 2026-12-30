@@ -1,0 +1,271 @@
+{
+  "split": "dev",
+  "summary": {
+    "questions": 37,
+    "exact": 37,
+    "found": 37,
+    "mean_input_tokens": 200,
+    "mean_output_tokens": 11
+  },
+  "questions": [
+    {
+      "id": "q003",
+      "expected": "handbook",
+      "route": "handbook",
+      "input_tokens": 195,
+      "output_tokens": 12
+    },
+    {
+      "id": "q006",
+      "expected": "handbook",
+      "route": "handbook",
+      "input_tokens": 192,
+      "output_tokens": 12
+    },
+    {
+      "id": "q009",
+      "expected": "handbook",
+      "route": "handbook",
+      "input_tokens": 202,
+      "output_tokens": 12
+    },
+    {
+      "id": "q013",
+      "expected": "handbook",
+      "route": "handbook",
+      "input_tokens": 192,
+      "output_tokens": 12
+    },
+    {
+      "id": "q016",
+      "expected": "handbook",
+      "route": "handbook",
+      "input_tokens": 199,
+      "output_tokens": 12
+    },
+    {
+      "id": "q019",
+      "expected": "handbook",
+      "route": "handbook",
+      "input_tokens": 197,
+      "output_tokens": 12
+    },
+    {
+      "id": "q023",
+      "expected": "handbook",
+      "route": "handbook",
+      "input_tokens": 195,
+      "output_tokens": 12
+    },
+    {
+      "id": "q026",
+      "expected": "handbook",
+      "route": "handbook",
+      "input_tokens": 198,
+      "output_tokens": 12
+    },
+    {
+      "id": "q029",
+      "expected": "handbook",
+      "route": "handbook",
+      "input_tokens": 194,
+      "output_tokens": 12
+    },
+    {
+      "id": "q035",
+      "expected": "handbook",
+      "route": "handbook",
+      "input_tokens": 200,
+      "output_tokens": 12
+    },
+    {
+      "id": "q038",
+      "expected": "handbook",
+      "route": "handbook",
+      "input_tokens": 207,
+      "output_tokens": 12
+    },
+    {
+      "id": "q041",
+      "expected": "handbook",
+      "route": "handbook",
+      "input_tokens": 208,
+      "output_tokens": 12
+    },
+    {
+      "id": "q045",
+      "expected": "handbook",
+      "route": "handbook",
+      "input_tokens": 200,
+      "output_tokens": 12
+    },
+    {
+      "id": "q048",
+      "expected": "handbook",
+      "route": "handbook",
+      "input_tokens": 199,
+      "output_tokens": 12
+    },
+    {
+      "id": "q051",
+      "expected": "handbook",
+      "route": "handbook",
+      "input_tokens": 202,
+      "output_tokens": 7
+    },
+    {
+      "id": "q055",
+      "expected": "handbook",
+      "route": "handbook",
+      "input_tokens": 200,
+      "output_tokens": 7
+    },
+    {
+      "id": "q058",
+      "expected": "handbook",
+      "route": "handbook",
+      "input_tokens": 199,
+      "output_tokens": 12
+    },
+    {
+      "id": "q061",
+      "expected": "handbook",
+      "route": "handbook",
+      "input_tokens": 193,
+      "output_tokens": 12
+    },
+    {
+      "id": "q065",
+      "expected": "handbook",
+      "route": "handbook",
+      "input_tokens": 202,
+      "output_tokens": 12
+    },
+    {
+      "id": "q068",
+      "expected": "handbook",
+      "route": "handbook",
+      "input_tokens": 197,
+      "output_tokens": 12
+    },
+    {
+      "id": "q071",
+      "expected": "handbook",
+      "route": "handbook",
+      "input_tokens": 205,
+      "output_tokens": 12
+    },
+    {
+      "id": "q075",
+      "expected": "handbook",
+      "route": "handbook",
+      "input_tokens": 203,
+      "output_tokens": 12
+    },
+    {
+      "id": "q078",
+      "expected": "handbook",
+      "route": "handbook",
+      "input_tokens": 200,
+      "output_tokens": 12
+    },
+    {
+      "id": "q083",
+      "expected": "handbook",
+      "route": "handbook",
+      "input_tokens": 202,
+      "output_tokens": 12
+    },
+    {
+      "id": "q086",
+      "expected": "handbook",
+      "route": "handbook",
+      "input_tokens": 199,
+      "output_tokens": 12
+    },
+    {
+      "id": "q089",
+      "expected": "handbook",
+      "route": "handbook",
+      "input_tokens": 198,
+      "output_tokens": 12
+    },
+    {
+      "id": "q093",
+      "expected": "handbook",
+      "route": "handbook",
+      "input_tokens": 202,
+      "output_tokens": 7
+    },
+    {
+      "id": "q096",
+      "expected": "handbook",
+      "route": "handbook",
+      "input_tokens": 203,
+      "output_tokens": 12
+    },
+    {
+      "id": "q099",
+      "expected": "handbook",
+      "route": "handbook",
+      "input_tokens": 206,
+      "output_tokens": 12
+    },
+    {
+      "id": "q103",
+      "expected": "slides",
+      "route": "slides",
+      "input_tokens": 208,
+      "output_tokens": 6
+    },
+    {
+      "id": "q106",
+      "expected": "slides",
+      "route": "slides",
+      "input_tokens": 204,
+      "output_tokens": 11
+    },
+    {
+      "id": "q109",
+      "expected": "slides",
+      "route": "slides",
+      "input_tokens": 208,
+      "output_tokens": 11
+    },
+    {
+      "id": "q113",
+      "expected": "slides",
+      "route": "slides",
+      "input_tokens": 199,
+      "output_tokens": 11
+    },
+    {
+      "id": "q118",
+      "expected": "slides",
+      "route": "slides",
+      "input_tokens": 201,
+      "output_tokens": 11
+    },
+    {
+      "id": "q121",
+      "expected": "slides",
+      "route": "slides",
+      "input_tokens": 206,
+      "output_tokens": 11
+    },
+    {
+      "id": "q124",
+      "expected": "slides",
+      "route": "slides",
+      "input_tokens": 195,
+      "output_tokens": 11
+    },
+    {
+      "id": "q128",
+      "expected": "slides",
+      "route": "slides",
+      "input_tokens": 204,
+      "output_tokens": 11
+    }
+  ]
+}
