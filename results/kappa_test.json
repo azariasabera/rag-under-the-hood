@@ -1,0 +1,20 @@
+{
+  "correct": {
+    "answers": 20,
+    "i_said_true": 17,
+    "judge_said_true": 17,
+    "agreement": 1.0,
+    "kappa": 1.0,
+    "different": []
+  },
+  "supported": {
+    "answers": 15,
+    "i_said_true": 15,
+    "judge_said_true": 14,
+    "agreement": 0.933,
+    "kappa": 0.0,
+    "different": [
+      "q091"
+    ]
+  }
+}
