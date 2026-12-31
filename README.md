@@ -2,7 +2,7 @@
 
 I wanted to understand what happens inside a RAG system, so I built the search part without a search library (the models are pretrained) and measured each method on the same questions.
 
-**Status:** search over text and slides is built and measured. Generating answers comes next.
+**Status:** search and answers with citations are built and measured.
 
 **Data:** 52 pages of the [GitLab handbook](https://handbook.gitlab.com), split by heading into 1,106 chunks, and 5 of GitLab's quarterly [investor slide decks](https://ir.gitlab.com) (169 pages).
 
@@ -64,6 +64,30 @@ From the slides I prepared 22 test questions. 11 of them were from the pictures 
 **Pictures did not beat text at finding the right page.** I expected them to win on charts. But a chart page still has a title, like "Run-Rate Revenue", and it seems enough to find it. The number itself is missing from the text, so I expect pictures to matter more in the next step, when an LLM has to read the answer.
 
 
+## Results: answers (the full RAG pipeline)
+
+A small model (router) picks the handbook, the slides or both. The best 5 chunks or slides retrieved by ColBERT approach go to an LLM, which answers in short claims and names the source of each one. A second model (judge) checks the answers. 102 test questions:
+
+| | Correct answers |
+|---|---|
+| Handbook | 58 of 71 |
+| Slides | 15 of 22 |
+| No answer in the documents (it should say so) | 9 of 9 |
+| **All** | **82 of 102** |
+
+97% of the citations support their claim.
+
+**Most mistakes start in the search.** When search found everything the LLM needed, 72 of 79 answers were correct. When something was missing, 1 of 14 was. Then the LLM mostly said it could not find the answer.
+
+**Always searching both sources did not help.** I expected fewer mistakes when removing the router and giving the LLM the top 5 handbook chunks and the top 3 slides every time. However, the result was the same, for almost twice the tokens:
+
+| | Correct | Mistakes where search missed something | Input tokens per question |
+|---|---|---|---|
+| Choose the source first | 82 of 102 | 13 of 20 | 2,566 |
+| Always search both | 82 of 102 | 13 of 20 | 4,738 |
+
+**I checked the judge too.** On 40 answers, it first marked many good ones as wrong, because it wanted every detail of my reference answer. I rewrote its rule and labelled 20 new answers before it saw them. We agreed on all 20 about whether the answer was correct.
+
 ## What these numbers don't prove
 
 - 71 questions is a small test. ColBERT beat semantic search on 6 questions and lost on 3, which could be chance. Hybrid lost to semantic search on 6 and won on 3, so that gap is not certain either.
@@ -71,7 +95,7 @@ From the slides I prepared 22 test questions. 11 of them were from the pictures 
 - The paraphrased questions avoid the page's own words on purpose. That is hard on BM25, and it pulls hybrid down too.
 - The questions were drafted with an LLM. A script checked that each supporting quote is in the cited section.
 - For 2 of the 71 questions, no method finds the right section in its top 5. One is *"Do we name the person who caused an outage?"*. The answer is on a page about "blameless incident reviews", which never uses the word "outage".
-- 12 more questions have no answer in the documents. They are not scored yet: search always returns something, so the test is whether the LLM says "I don't know".
+- The judge is a model, not a person. Of the 20 new answers I checked, 5 were refusals that need no judge, and only 1 of the other 15 was wrong. So I have not seen it handle many mistakes. It also comes from Google, like the model that writes the answers.
 
 ## Run it
 
@@ -80,6 +104,9 @@ uv sync
 uv run python -m src.load                                    # download and split the pages
 docker compose up -d && uv run python -m src.weaviate_store  # only for the Weaviate rows
 uv run python -m src.eval.run --method hybrid                # scores on the tuning questions
+
+# Answers need a free Google key, see .env.example
+uv run --env-file .env python -m src.answer "How long is parental leave?"
 ```
 
 Each search method is one short file in [src/](src/). The scores for every question are in [results/](results/).
@@ -92,13 +119,14 @@ Each search method is one short file in [src/](src/). The scores for every quest
 | Reranking (cross-encoder) | [ms-marco-MiniLM-L6-v2](https://huggingface.co/cross-encoder/ms-marco-MiniLM-L6-v2) |
 | ColBERT on text | [answerai-colbert-small-v1](https://huggingface.co/answerdotai/answerai-colbert-small-v1) |
 | ColBERT on slide pictures | [colmodernvbert](https://huggingface.co/ModernVBERT/colmodernvbert) |
+| Writing the answers | Gemini 3.5 Flash-Lite, free plan |
+| Choosing the source, judging the answers | Gemini Decision 2, free plan |
 
-The first three run on my laptop. The picture model needs a GPU, so [this notebook](notebooks/encode_slides_colab.ipynb) runs it on Colab. It encodes the slides and also the slide questions, because a question and a page can only be compared if the same model encoded both. The search itself runs on my laptop.
+The first three models run on my laptop. The picture model needs a GPU, so [this notebook](notebooks/encode_slides_colab.ipynb) runs it on Colab. It encodes the slides and also the slide questions, because a question and a page can only be compared if the same model encoded both. The search itself runs on my laptop.
 
 ## Next
 
-- [ ] Pick handbook or slides for each question
-- [ ] Answers with citations, and a check that the citations are right
+- [ ] Find the slide of the right quarter: the five decks look almost the same
 - [ ] Make the search available to other AI tools through MCP
 
 ## Data and license
