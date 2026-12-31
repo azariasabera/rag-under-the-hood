@@ -28,11 +28,12 @@ CITATION_RULES = """Does the source support the claim? The claim is part of an a
 Say yes only if the source itself states the claim, or if it clearly follows from the source.
 Say no if a part of the claim is missing or different, even if you know that the claim is true."""
 
-CORRECT_RULES = """Is the LLM's answer correct? Compare it with the reference answer.
+CORRECT_RULES = """Does the LLM's answer correctly answer the question? Use the reference answer to check the facts.
 
-Say yes if it contains the facts of the reference that the question asks for. Other words are fine.
-Extra facts are fine too, unless they contradict the reference.
-Say no if an important fact is missing or different, for example another number, date or name."""
+Say yes if everything the question asks for is answered and nothing contradicts the reference.
+The reference answer may contain more than the question asks for. A missing exception or extra detail is fine,
+unless most people would then do the wrong thing. Other words and extra facts are fine too.
+Say no if a part of the question is not answered, or if a fact is wrong, for example another number, date or name."""
 
 
 def check_citation(question: str, claim: str, source_id: str, texts: dict[str, str]) -> float:
