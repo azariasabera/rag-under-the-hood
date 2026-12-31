@@ -47,12 +47,15 @@ def load_client() -> OpenAI:
     return OpenAI(base_url=os.environ["LLM_BASE_URL"], api_key=os.environ["LLM_API_KEY"], max_retries=0, timeout=120)
 
 
-def image_part(image: Image.Image) -> dict:
+def to_base64(image: Image.Image) -> str:
     """A picture has to be sent as text, base64 does that."""
     buffer = io.BytesIO()
     image.save(buffer, format="PNG")
-    data = base64.b64encode(buffer.getvalue()).decode()
-    return {"type": "image_url", "image_url": {"url": f"data:image/png;base64,{data}"}}
+    return base64.b64encode(buffer.getvalue()).decode()
+
+
+def image_part(image: Image.Image) -> dict:
+    return {"type": "image_url", "image_url": {"url": f"data:image/png;base64,{to_base64(image)}"}}
 
 
 def remove_thoughts(text: str | None) -> str:
