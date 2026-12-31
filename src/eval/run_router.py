@@ -30,13 +30,15 @@ if __name__ == "__main__":
 
     rows = []
     for question in load_questions(split, HANDBOOK_TYPES + SLIDE_TYPES):
-        decision = choose_route(question["question"])
-        route = decision.choice
+        # Previously we were talking just the argmax (.choice) but now a p(route) must have > 70% to be picked, else both
+        # decision = choose_route(question["question"])
+        # route = decision.choice
+        route, decision = choose_route(question["question"])
         expected = "slides" if question["type"] in SLIDE_TYPES else "handbook"
         rows.append({"id": question["id"], "expected": expected, "route": route,
                      "probabilities": decision.probabilities, "input_tokens": decision.input_tokens})
         if route != expected:
-            print(f"{question['id']}: expected {expected}, got {decision.probabilities}: {question['question']}")
+            print(f"{question['id']}: expected {expected}, got {route} {decision.probabilities}: {question['question']}")
 
     summary = summarize(rows)
     path = RESULTS / f"router_{split}.json"

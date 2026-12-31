@@ -81,8 +81,11 @@ def answer(question: str, route: str | None = None) -> Result:
     """route: handbook, slides or both. None: the router decides."""
     routing = None
     if route is None:
-        routing = choose_route(question)
-        route = routing.choice
+        # Previously we were talking just the argmax (.choice) but now a p(route) 
+        # must have > 70% to be picked, else route="both"
+        # decision = choose_route(question["question"])
+        # route = decision.choice
+        route, routing = choose_route(question)
 
     n_chunks, n_pages = HOW_MANY[route]
     chunk_ids = [hit.id for hit in colbert.search(question, n_chunks)] if n_chunks else []

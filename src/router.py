@@ -4,6 +4,7 @@ Decides where to search: in the handbook, in the slides, or in both.
 How it works
 The decision model reads only the question, not the documents. I describe what each source contains 
 and give a few examples. It returns a probability for each route, and we take the highest.
+If even the highest is low, the model is not sure. Then we search both, so we can't miss the right source.
 
 To run: uv run --env-file .env python -m src.router "How long is parental leave?"
 """
@@ -11,6 +12,8 @@ To run: uv run --env-file .env python -m src.router "How long is parental leave?
 import sys
 
 from src.decision_llm import Decision, choose
+
+SURE_ENOUGH = 0.7  # below this we search both
 
 INSTRUCTIONS = """Where should we search for the answer to this question about the company GitLab?
 
@@ -30,9 +33,12 @@ ROUTES = {
 }
 
 
-def choose_route(question: str) -> Decision:
-    """The route is in .choice"""
-    return choose(INSTRUCTIONS, ROUTES, f"Question: {question}")
+def choose_route(question: str) -> tuple[str, Decision]:
+    """The route, and the full decision for its probabilities and tokens."""
+    decision = choose(INSTRUCTIONS, ROUTES, f"Question: {question}")
+    if decision.probabilities[decision.choice] < SURE_ENOUGH:
+        return "both", decision
+    return decision.choice, decision
 
 
 if __name__ == "__main__":

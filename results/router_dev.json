@@ -2,8 +2,8 @@
   "split": "dev",
   "summary": {
     "questions": 37,
-    "exact": 36,
-    "found": 36,
+    "exact": 35,
+    "found": 37,
     "mean_input_tokens": 259
   },
   "questions": [
@@ -12,9 +12,9 @@
       "expected": "handbook",
       "route": "handbook",
       "probabilities": {
-        "slides": 0.01369976577299379,
+        "handbook": 0.9503143567538093,
         "both": 0.035985877473196794,
-        "handbook": 0.9503143567538093
+        "slides": 0.01369976577299379
       },
       "input_tokens": 253
     },
@@ -43,7 +43,7 @@
     {
       "id": "q013",
       "expected": "handbook",
-      "route": "handbook",
+      "route": "both",
       "probabilities": {
         "handbook": 0.6813853510607883,
         "both": 0.2539709823847449,
@@ -406,7 +406,7 @@
     {
       "id": "q128",
       "expected": "slides",
-      "route": "handbook",
+      "route": "both",
       "probabilities": {
         "handbook": 0.6272126406773099,
         "both": 0.20372790785030562,
