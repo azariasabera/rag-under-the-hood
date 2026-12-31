@@ -2,662 +2,1033 @@
   "split": "test",
   "summary": {
     "questions": 93,
-    "exact": 89,
-    "found": 91,
-    "mean_input_tokens": 201,
-    "mean_output_tokens": 12
+    "exact": 88,
+    "found": 89,
+    "mean_input_tokens": 259
   },
   "questions": [
     {
       "id": "q001",
       "expected": "handbook",
       "route": "handbook",
-      "input_tokens": 206,
-      "output_tokens": 12
+      "probabilities": {
+        "slides": 0.009321677519456633,
+        "handbook": 0.9600087200048826,
+        "both": 0.03066960247566055
+      },
+      "input_tokens": 264
     },
     {
       "id": "q002",
       "expected": "handbook",
       "route": "handbook",
-      "input_tokens": 197,
-      "output_tokens": 12
+      "probabilities": {
+        "handbook": 0.9722432952889596,
+        "slides": 0.008308435500931835,
+        "both": 0.019448269210108678
+      },
+      "input_tokens": 255
     },
     {
       "id": "q004",
       "expected": "handbook",
       "route": "handbook",
-      "input_tokens": 203,
-      "output_tokens": 12
+      "probabilities": {
+        "both": 0.0240331963465067,
+        "handbook": 0.9664291688124353,
+        "slides": 0.009537634841057883
+      },
+      "input_tokens": 262
     },
     {
       "id": "q005",
       "expected": "handbook",
       "route": "handbook",
-      "input_tokens": 196,
-      "output_tokens": 12
+      "probabilities": {
+        "both": 0.03942197319488076,
+        "slides": 0.015351685735625478,
+        "handbook": 0.9452263410694937
+      },
+      "input_tokens": 254
     },
     {
       "id": "q007",
       "expected": "handbook",
       "route": "handbook",
-      "input_tokens": 194,
-      "output_tokens": 12
+      "probabilities": {
+        "both": 0.025641060161852015,
+        "slides": 0.009998944128473884,
+        "handbook": 0.9643599957096742
+      },
+      "input_tokens": 253
     },
     {
       "id": "q008",
       "expected": "handbook",
       "route": "handbook",
-      "input_tokens": 199,
-      "output_tokens": 12
+      "probabilities": {
+        "both": 0.04434757691692822,
+        "slides": 0.010471314529277267,
+        "handbook": 0.9451811085537946
+      },
+      "input_tokens": 257
     },
     {
       "id": "q010",
       "expected": "handbook",
       "route": "handbook",
-      "input_tokens": 195,
-      "output_tokens": 12
+      "probabilities": {
+        "both": 0.048510260730014895,
+        "handbook": 0.9374173712822275,
+        "slides": 0.014072367987757637
+      },
+      "input_tokens": 253
     },
     {
       "id": "q011",
       "expected": "handbook",
       "route": "handbook",
-      "input_tokens": 196,
-      "output_tokens": 12
+      "probabilities": {
+        "both": 0.05192232776068114,
+        "slides": 0.017013334179365597,
+        "handbook": 0.9310643380599533
+      },
+      "input_tokens": 253
     },
     {
       "id": "q012",
       "expected": "handbook",
       "route": "handbook",
-      "input_tokens": 200,
-      "output_tokens": 12
+      "probabilities": {
+        "slides": 0.007742882969042994,
+        "handbook": 0.9708703786554631,
+        "both": 0.021386738375493854
+      },
+      "input_tokens": 258
     },
     {
       "id": "q014",
       "expected": "handbook",
       "route": "handbook",
-      "input_tokens": 204,
-      "output_tokens": 12
+      "probabilities": {
+        "handbook": 0.9782193588569028,
+        "slides": 0.006881968109293608,
+        "both": 0.014898673033803735
+      },
+      "input_tokens": 262
     },
     {
       "id": "q015",
       "expected": "handbook",
       "route": "handbook",
-      "input_tokens": 203,
-      "output_tokens": 12
+      "probabilities": {
+        "both": 0.022960653586506362,
+        "slides": 0.008262469802610427,
+        "handbook": 0.9687768766108832
+      },
+      "input_tokens": 261
     },
     {
       "id": "q017",
       "expected": "handbook",
       "route": "handbook",
-      "input_tokens": 196,
-      "output_tokens": 12
+      "probabilities": {
+        "slides": 0.009240787914912908,
+        "handbook": 0.9644731902050049,
+        "both": 0.02628602188008208
+      },
+      "input_tokens": 254
     },
     {
       "id": "q018",
       "expected": "handbook",
       "route": "handbook",
-      "input_tokens": 202,
-      "output_tokens": 12
+      "probabilities": {
+        "handbook": 0.9658567719535128,
+        "slides": 0.008943802923075042,
+        "both": 0.02519942512341212
+      },
+      "input_tokens": 260
     },
     {
       "id": "q020",
       "expected": "handbook",
       "route": "handbook",
-      "input_tokens": 206,
-      "output_tokens": 7
+      "probabilities": {
+        "handbook": 0.948777751931558,
+        "both": 0.03804561817109799,
+        "slides": 0.0131766298973441
+      },
+      "input_tokens": 265
     },
     {
       "id": "q021",
       "expected": "handbook",
       "route": "handbook",
-      "input_tokens": 201,
-      "output_tokens": 12
+      "probabilities": {
+        "handbook": 0.971894810477414,
+        "both": 0.019948358741500236,
+        "slides": 0.008156830781085835
+      },
+      "input_tokens": 259
     },
     {
       "id": "q022",
       "expected": "handbook",
       "route": "handbook",
-      "input_tokens": 192,
-      "output_tokens": 12
+      "probabilities": {
+        "both": 0.020131738185806946,
+        "handbook": 0.9708418518074775,
+        "slides": 0.009026410006715368
+      },
+      "input_tokens": 250
     },
     {
       "id": "q024",
       "expected": "handbook",
       "route": "handbook",
-      "input_tokens": 195,
-      "output_tokens": 12
+      "probabilities": {
+        "both": 0.021877271151080263,
+        "handbook": 0.9699993177521822,
+        "slides": 0.008123411096737553
+      },
+      "input_tokens": 253
     },
     {
       "id": "q025",
       "expected": "handbook",
       "route": "handbook",
-      "input_tokens": 198,
-      "output_tokens": 12
+      "probabilities": {
+        "slides": 0.008061569292359471,
+        "handbook": 0.9680832260265263,
+        "both": 0.023855204681114392
+      },
+      "input_tokens": 256
     },
     {
       "id": "q027",
       "expected": "handbook",
       "route": "handbook",
-      "input_tokens": 197,
-      "output_tokens": 12
+      "probabilities": {
+        "handbook": 0.966074023380347,
+        "slides": 0.008501384714742887,
+        "both": 0.025424591904910036
+      },
+      "input_tokens": 255
     },
     {
       "id": "q028",
       "expected": "handbook",
       "route": "handbook",
-      "input_tokens": 194,
-      "output_tokens": 12
+      "probabilities": {
+        "slides": 0.014128201023737987,
+        "both": 0.050954047355211245,
+        "handbook": 0.9349177516210508
+      },
+      "input_tokens": 252
     },
     {
       "id": "q030",
       "expected": "handbook",
       "route": "handbook",
-      "input_tokens": 200,
-      "output_tokens": 12
+      "probabilities": {
+        "handbook": 0.9618680382932845,
+        "slides": 0.011882120169964825,
+        "both": 0.026249841536750633
+      },
+      "input_tokens": 258
     },
     {
       "id": "q031",
       "expected": "handbook",
       "route": "handbook",
-      "input_tokens": 197,
-      "output_tokens": 12
+      "probabilities": {
+        "slides": 0.01601471852357588,
+        "both": 0.0461548945800247,
+        "handbook": 0.9378303868963994
+      },
+      "input_tokens": 255
     },
     {
       "id": "q032",
       "expected": "handbook",
       "route": "handbook",
-      "input_tokens": 209,
-      "output_tokens": 12
+      "probabilities": {
+        "slides": 0.02568647777844509,
+        "both": 0.11982568859805814,
+        "handbook": 0.8544878336234968
+      },
+      "input_tokens": 267
     },
     {
       "id": "q033",
       "expected": "handbook",
       "route": "handbook",
-      "input_tokens": 208,
-      "output_tokens": 12
+      "probabilities": {
+        "both": 0.015978273527783513,
+        "handbook": 0.9772121731344015,
+        "slides": 0.006809553337815124
+      },
+      "input_tokens": 266
     },
     {
       "id": "q034",
       "expected": "handbook",
       "route": "handbook",
-      "input_tokens": 201,
-      "output_tokens": 12
+      "probabilities": {
+        "both": 0.015923692342667023,
+        "slides": 0.0057506259526043145,
+        "handbook": 0.9783256817047286
+      },
+      "input_tokens": 259
     },
     {
       "id": "q036",
       "expected": "handbook",
       "route": "handbook",
-      "input_tokens": 198,
-      "output_tokens": 12
+      "probabilities": {
+        "both": 0.013693618718650038,
+        "handbook": 0.9806914386467181,
+        "slides": 0.005614942634631782
+      },
+      "input_tokens": 256
     },
     {
       "id": "q037",
       "expected": "handbook",
       "route": "handbook",
-      "input_tokens": 205,
-      "output_tokens": 12
+      "probabilities": {
+        "handbook": 0.978597902008875,
+        "slides": 0.006407607672075102,
+        "both": 0.014994490319049958
+      },
+      "input_tokens": 263
     },
     {
       "id": "q039",
       "expected": "handbook",
       "route": "handbook",
-      "input_tokens": 209,
-      "output_tokens": 12
+      "probabilities": {
+        "handbook": 0.9570451386473706,
+        "both": 0.03384368001703749,
+        "slides": 0.009111181335591974
+      },
+      "input_tokens": 268
     },
     {
       "id": "q040",
       "expected": "handbook",
       "route": "handbook",
-      "input_tokens": 200,
-      "output_tokens": 12
+      "probabilities": {
+        "slides": 0.0059782119649931294,
+        "handbook": 0.9757054345105124,
+        "both": 0.018316353524494466
+      },
+      "input_tokens": 258
     },
     {
       "id": "q042",
       "expected": "handbook",
       "route": "handbook",
-      "input_tokens": 197,
-      "output_tokens": 12
+      "probabilities": {
+        "slides": 0.007048786240700379,
+        "handbook": 0.9744576879485038,
+        "both": 0.018493525810795768
+      },
+      "input_tokens": 255
     },
     {
       "id": "q043",
       "expected": "handbook",
       "route": "handbook",
-      "input_tokens": 200,
-      "output_tokens": 12
+      "probabilities": {
+        "both": 0.018145969014637983,
+        "slides": 0.007175223848416493,
+        "handbook": 0.9746788071369455
+      },
+      "input_tokens": 258
     },
     {
       "id": "q044",
       "expected": "handbook",
       "route": "handbook",
-      "input_tokens": 205,
-      "output_tokens": 12
+      "probabilities": {
+        "both": 0.015861364053803423,
+        "handbook": 0.9783998895597543,
+        "slides": 0.005738746386442377
+      },
+      "input_tokens": 263
     },
     {
       "id": "q046",
       "expected": "handbook",
       "route": "handbook",
-      "input_tokens": 208,
-      "output_tokens": 12
+      "probabilities": {
+        "slides": 0.0071045718823231725,
+        "both": 0.021306917992137287,
+        "handbook": 0.9715885101255395
+      },
+      "input_tokens": 266
     },
     {
       "id": "q047",
       "expected": "handbook",
       "route": "handbook",
-      "input_tokens": 200,
-      "output_tokens": 12
+      "probabilities": {
+        "slides": 0.014966614635953989,
+        "handbook": 0.9239247143661686,
+        "both": 0.061108670997877285
+      },
+      "input_tokens": 258
     },
     {
       "id": "q049",
       "expected": "handbook",
       "route": "handbook",
-      "input_tokens": 199,
-      "output_tokens": 12
+      "probabilities": {
+        "both": 0.0217482410328581,
+        "handbook": 0.9712688173707708,
+        "slides": 0.006982941596371139
+      },
+      "input_tokens": 257
     },
     {
       "id": "q050",
       "expected": "handbook",
       "route": "handbook",
-      "input_tokens": 200,
-      "output_tokens": 12
+      "probabilities": {
+        "slides": 0.009840566320947848,
+        "handbook": 0.9636338997030499,
+        "both": 0.026525533976002148
+      },
+      "input_tokens": 258
     },
     {
       "id": "q052",
       "expected": "handbook",
       "route": "handbook",
-      "input_tokens": 196,
-      "output_tokens": 12
+      "probabilities": {
+        "handbook": 0.9746746839230759,
+        "slides": 0.006941422197949706,
+        "both": 0.01838389387897448
+      },
+      "input_tokens": 254
     },
     {
       "id": "q053",
       "expected": "handbook",
       "route": "handbook",
-      "input_tokens": 198,
-      "output_tokens": 12
+      "probabilities": {
+        "handbook": 0.9692621615173191,
+        "slides": 0.007097287203489322,
+        "both": 0.02364055127919152
+      },
+      "input_tokens": 256
     },
     {
       "id": "q054",
       "expected": "handbook",
       "route": "handbook",
-      "input_tokens": 197,
-      "output_tokens": 12
+      "probabilities": {
+        "handbook": 0.9586544472254339,
+        "slides": 0.010615293715678308,
+        "both": 0.030730259058887804
+      },
+      "input_tokens": 255
     },
     {
       "id": "q056",
       "expected": "handbook",
       "route": "handbook",
-      "input_tokens": 202,
-      "output_tokens": 12
+      "probabilities": {
+        "slides": 0.01442038976895705,
+        "handbook": 0.9394245052653543,
+        "both": 0.04615510496568881
+      },
+      "input_tokens": 260
     },
     {
       "id": "q057",
       "expected": "handbook",
       "route": "handbook",
-      "input_tokens": 197,
-      "output_tokens": 12
+      "probabilities": {
+        "both": 0.023535561621320377,
+        "slides": 0.009269885814421536,
+        "handbook": 0.9671945525642581
+      },
+      "input_tokens": 255
     },
     {
       "id": "q059",
       "expected": "handbook",
       "route": "handbook",
-      "input_tokens": 196,
-      "output_tokens": 12
+      "probabilities": {
+        "both": 0.055658407077109874,
+        "handbook": 0.9307177187539954,
+        "slides": 0.013623874168894731
+      },
+      "input_tokens": 254
     },
     {
       "id": "q060",
       "expected": "handbook",
       "route": "handbook",
-      "input_tokens": 200,
-      "output_tokens": 12
+      "probabilities": {
+        "handbook": 0.9567567819776485,
+        "both": 0.03157371464347389,
+        "slides": 0.01166950337887758
+      },
+      "input_tokens": 258
     },
     {
       "id": "q062",
       "expected": "handbook",
       "route": "handbook",
-      "input_tokens": 213,
-      "output_tokens": 12
+      "probabilities": {
+        "handbook": 0.9752982638800463,
+        "both": 0.018659027167143006,
+        "slides": 0.006042708952810669
+      },
+      "input_tokens": 271
     },
     {
       "id": "q063",
       "expected": "handbook",
       "route": "handbook",
-      "input_tokens": 194,
-      "output_tokens": 12
+      "probabilities": {
+        "both": 0.021063807284427798,
+        "handbook": 0.9717468955254012,
+        "slides": 0.007189297190170947
+      },
+      "input_tokens": 252
     },
     {
       "id": "q064",
       "expected": "handbook",
       "route": "handbook",
-      "input_tokens": 200,
-      "output_tokens": 12
+      "probabilities": {
+        "both": 0.01965366456858589,
+        "slides": 0.006484565261243886,
+        "handbook": 0.9738617701701703
+      },
+      "input_tokens": 258
     },
     {
       "id": "q066",
       "expected": "handbook",
       "route": "handbook",
-      "input_tokens": 196,
-      "output_tokens": 12
+      "probabilities": {
+        "handbook": 0.9663059959795158,
+        "slides": 0.009704719321446217,
+        "both": 0.023989284699037876
+      },
+      "input_tokens": 254
     },
     {
       "id": "q067",
       "expected": "handbook",
       "route": "handbook",
-      "input_tokens": 205,
-      "output_tokens": 12
+      "probabilities": {
+        "both": 0.06811870973100381,
+        "slides": 0.021856093442171667,
+        "handbook": 0.9100251968268246
+      },
+      "input_tokens": 263
     },
     {
       "id": "q069",
       "expected": "handbook",
       "route": "handbook",
-      "input_tokens": 199,
-      "output_tokens": 12
+      "probabilities": {
+        "slides": 0.00862822837921612,
+        "both": 0.021513289820323307,
+        "handbook": 0.9698584818004604
+      },
+      "input_tokens": 257
     },
     {
       "id": "q070",
       "expected": "handbook",
       "route": "handbook",
-      "input_tokens": 204,
-      "output_tokens": 12
+      "probabilities": {
+        "slides": 0.008010138337164205,
+        "handbook": 0.9667372815758775,
+        "both": 0.025252580086958493
+      },
+      "input_tokens": 262
     },
     {
       "id": "q072",
       "expected": "handbook",
       "route": "handbook",
-      "input_tokens": 197,
-      "output_tokens": 12
+      "probabilities": {
+        "both": 0.03549062200434263,
+        "handbook": 0.9531232559721213,
+        "slides": 0.011386122023535918
+      },
+      "input_tokens": 255
     },
     {
       "id": "q073",
       "expected": "handbook",
       "route": "handbook",
-      "input_tokens": 201,
-      "output_tokens": 12
+      "probabilities": {
+        "slides": 0.00902833233208267,
+        "both": 0.02380849608195209,
+        "handbook": 0.9671631715859652
+      },
+      "input_tokens": 259
     },
     {
       "id": "q074",
       "expected": "handbook",
       "route": "handbook",
-      "input_tokens": 195,
-      "output_tokens": 12
+      "probabilities": {
+        "slides": 0.009949595914644093,
+        "handbook": 0.965451482159036,
+        "both": 0.024598921926319968
+      },
+      "input_tokens": 253
     },
     {
       "id": "q076",
       "expected": "handbook",
       "route": "handbook",
-      "input_tokens": 202,
-      "output_tokens": 12
+      "probabilities": {
+        "both": 0.021370527125844863,
+        "handbook": 0.9704565288659813,
+        "slides": 0.008172944008173701
+      },
+      "input_tokens": 260
     },
     {
       "id": "q077",
       "expected": "handbook",
       "route": "handbook",
-      "input_tokens": 204,
-      "output_tokens": 12
+      "probabilities": {
+        "both": 0.040008147259885336,
+        "slides": 0.013666275040780293,
+        "handbook": 0.9463255776993345
+      },
+      "input_tokens": 262
     },
     {
       "id": "q079",
       "expected": "handbook",
       "route": "handbook",
-      "input_tokens": 194,
-      "output_tokens": 12
+      "probabilities": {
+        "slides": 0.009084918651990077,
+        "handbook": 0.965769590813203,
+        "both": 0.025145490534806886
+      },
+      "input_tokens": 252
     },
     {
       "id": "q080",
       "expected": "handbook",
       "route": "handbook",
-      "input_tokens": 204,
-      "output_tokens": 12
+      "probabilities": {
+        "both": 0.024257994237315887,
+        "slides": 0.009093105056403287,
+        "handbook": 0.966648900706281
+      },
+      "input_tokens": 262
     },
     {
       "id": "q081",
       "expected": "handbook",
       "route": "handbook",
-      "input_tokens": 210,
-      "output_tokens": 12
+      "probabilities": {
+        "handbook": 0.9605955595336569,
+        "both": 0.03271397078036243,
+        "slides": 0.006690469685980681
+      },
+      "input_tokens": 268
     },
     {
       "id": "q082",
       "expected": "handbook",
       "route": "handbook",
-      "input_tokens": 201,
-      "output_tokens": 12
+      "probabilities": {
+        "handbook": 0.97079764282758,
+        "both": 0.0215253731486036,
+        "slides": 0.0076769840238164475
+      },
+      "input_tokens": 260
     },
     {
       "id": "q084",
       "expected": "handbook",
       "route": "handbook",
-      "input_tokens": 203,
-      "output_tokens": 12
+      "probabilities": {
+        "both": 0.017612001367133968,
+        "slides": 0.006610196943557505,
+        "handbook": 0.9757778016893086
+      },
+      "input_tokens": 261
     },
     {
       "id": "q085",
       "expected": "handbook",
       "route": "handbook",
-      "input_tokens": 203,
-      "output_tokens": 12
+      "probabilities": {
+        "handbook": 0.9758803754226753,
+        "both": 0.016951133753883865,
+        "slides": 0.007168490823440915
+      },
+      "input_tokens": 261
     },
     {
       "id": "q087",
       "expected": "handbook",
       "route": "handbook",
-      "input_tokens": 201,
-      "output_tokens": 12
+      "probabilities": {
+        "handbook": 0.9743645270034678,
+        "slides": 0.007787011588825291,
+        "both": 0.017848461407706965
+      },
+      "input_tokens": 260
     },
     {
       "id": "q088",
       "expected": "handbook",
       "route": "handbook",
-      "input_tokens": 199,
-      "output_tokens": 12
+      "probabilities": {
+        "both": 0.016742303941623984,
+        "slides": 0.006798663129504247,
+        "handbook": 0.9764590329288718
+      },
+      "input_tokens": 257
     },
     {
       "id": "q090",
       "expected": "handbook",
       "route": "handbook",
-      "input_tokens": 207,
-      "output_tokens": 12
+      "probabilities": {
+        "slides": 0.006547494677844876,
+        "both": 0.0202434712054197,
+        "handbook": 0.9732090341167354
+      },
+      "input_tokens": 265
     },
     {
       "id": "q091",
       "expected": "handbook",
       "route": "handbook",
-      "input_tokens": 205,
-      "output_tokens": 12
+      "probabilities": {
+        "slides": 0.005488893758513426,
+        "handbook": 0.9818071870779997,
+        "both": 0.012703919163486746
+      },
+      "input_tokens": 263
     },
     {
       "id": "q092",
       "expected": "handbook",
       "route": "handbook",
-      "input_tokens": 206,
-      "output_tokens": 12
+      "probabilities": {
+        "handbook": 0.9784981752718868,
+        "both": 0.015922250095074236,
+        "slides": 0.0055795746330390035
+      },
+      "input_tokens": 264
     },
     {
       "id": "q094",
       "expected": "handbook",
       "route": "handbook",
-      "input_tokens": 201,
-      "output_tokens": 12
+      "probabilities": {
+        "handbook": 0.9451114907723207,
+        "slides": 0.011524235804903474,
+        "both": 0.043364273422775816
+      },
+      "input_tokens": 259
     },
     {
       "id": "q095",
       "expected": "handbook",
       "route": "handbook",
-      "input_tokens": 202,
-      "output_tokens": 12
+      "probabilities": {
+        "both": 0.029313226976299515,
+        "slides": 0.010542936160298111,
+        "handbook": 0.9601438368634025
+      },
+      "input_tokens": 260
     },
     {
       "id": "q097",
       "expected": "handbook",
       "route": "handbook",
-      "input_tokens": 197,
-      "output_tokens": 12
+      "probabilities": {
+        "both": 0.040542835947170196,
+        "slides": 0.012375955860580646,
+        "handbook": 0.9470812081922492
+      },
+      "input_tokens": 255
     },
     {
       "id": "q098",
       "expected": "handbook",
       "route": "handbook",
-      "input_tokens": 202,
-      "output_tokens": 12
+      "probabilities": {
+        "slides": 0.007213771422518821,
+        "handbook": 0.9698984789808162,
+        "both": 0.02288774959666501
+      },
+      "input_tokens": 260
     },
     {
       "id": "q100",
       "expected": "handbook",
       "route": "handbook",
-      "input_tokens": 205,
-      "output_tokens": 12
+      "probabilities": {
+        "handbook": 0.9749180160932899,
+        "slides": 0.0064526640158684605,
+        "both": 0.018629319890841503
+      },
+      "input_tokens": 263
     },
     {
       "id": "q101",
       "expected": "slides",
       "route": "slides",
-      "input_tokens": 200,
-      "output_tokens": 11
+      "probabilities": {
+        "slides": 0.9107944326308961,
+        "handbook": 0.02639634053822011,
+        "both": 0.06280922683088373
+      },
+      "input_tokens": 259
     },
     {
       "id": "q102",
       "expected": "slides",
       "route": "slides",
-      "input_tokens": 203,
-      "output_tokens": 11
+      "probabilities": {
+        "handbook": 0.009311282402762723,
+        "slides": 0.9580093216466954,
+        "both": 0.03267939595054192
+      },
+      "input_tokens": 262
     },
     {
       "id": "q104",
       "expected": "slides",
-      "route": "slides",
-      "input_tokens": 200,
-      "output_tokens": 11
+      "route": "handbook",
+      "probabilities": {
+        "handbook": 0.38450206850118773,
+        "both": 0.3605200390706751,
+        "slides": 0.2549778924281371
+      },
+      "input_tokens": 259
     },
     {
       "id": "q105",
       "expected": "slides",
       "route": "slides",
-      "input_tokens": 213,
-      "output_tokens": 11
+      "probabilities": {
+        "both": 0.20204981596964908,
+        "handbook": 0.043097406669165166,
+        "slides": 0.7548527773611858
+      },
+      "input_tokens": 271
     },
     {
       "id": "q107",
       "expected": "slides",
-      "route": "both",
-      "input_tokens": 200,
-      "output_tokens": 6
+      "route": "slides",
+      "probabilities": {
+        "both": 0.0837435356749709,
+        "handbook": 0.030655827152931713,
+        "slides": 0.8856006371720972
+      },
+      "input_tokens": 258
     },
     {
       "id": "q108",
       "expected": "slides",
       "route": "slides",
-      "input_tokens": 208,
-      "output_tokens": 11
+      "probabilities": {
+        "slides": 0.9796793311588662,
+        "handbook": 0.005104625975719284,
+        "both": 0.015216042865414487
+      },
+      "input_tokens": 267
     },
     {
       "id": "q110",
       "expected": "slides",
       "route": "both",
-      "input_tokens": 194,
-      "output_tokens": 11
+      "probabilities": {
+        "both": 0.5558832832311247,
+        "handbook": 0.32374020600427333,
+        "slides": 0.1203765107646021
+      },
+      "input_tokens": 252
     },
     {
       "id": "q111",
       "expected": "slides",
       "route": "handbook",
-      "input_tokens": 195,
-      "output_tokens": 12
+      "probabilities": {
+        "both": 0.2844525196854541,
+        "slides": 0.10874494066334336,
+        "handbook": 0.6068025396512027
+      },
+      "input_tokens": 253
     },
     {
       "id": "q112",
       "expected": "slides",
-      "route": "slides",
-      "input_tokens": 201,
-      "output_tokens": 6
+      "route": "handbook",
+      "probabilities": {
+        "handbook": 0.5112596231136847,
+        "slides": 0.2011038924150381,
+        "both": 0.2876364844712773
+      },
+      "input_tokens": 259
     },
     {
       "id": "q114",
       "expected": "slides",
       "route": "slides",
-      "input_tokens": 199,
-      "output_tokens": 11
+      "probabilities": {
+        "handbook": 0.018835912696827595,
+        "both": 0.0771854883370341,
+        "slides": 0.9039785989661383
+      },
+      "input_tokens": 257
     },
     {
       "id": "q115",
       "expected": "slides",
       "route": "slides",
-      "input_tokens": 200,
-      "output_tokens": 6
+      "probabilities": {
+        "slides": 0.9490328299186027,
+        "both": 0.040375471616334334,
+        "handbook": 0.010591698465062855
+      },
+      "input_tokens": 259
     },
     {
       "id": "q116",
       "expected": "slides",
       "route": "slides",
-      "input_tokens": 202,
-      "output_tokens": 11
+      "probabilities": {
+        "both": 0.03150248728462578,
+        "handbook": 0.010902722326902219,
+        "slides": 0.9575947903884721
+      },
+      "input_tokens": 261
     },
     {
       "id": "q117",
       "expected": "slides",
       "route": "slides",
-      "input_tokens": 212,
-      "output_tokens": 11
+      "probabilities": {
+        "handbook": 0.010267283915393192,
+        "slides": 0.9407309826662213,
+        "both": 0.04900173341838544
+      },
+      "input_tokens": 270
     },
     {
       "id": "q119",
       "expected": "slides",
       "route": "slides",
-      "input_tokens": 205,
-      "output_tokens": 11
+      "probabilities": {
+        "both": 0.041009200635126274,
+        "handbook": 0.011348637838739878,
+        "slides": 0.9476421615261338
+      },
+      "input_tokens": 263
     },
     {
       "id": "q120",
       "expected": "slides",
       "route": "slides",
-      "input_tokens": 201,
-      "output_tokens": 11
+      "probabilities": {
+        "handbook": 0.011300819385781547,
+        "both": 0.04967899287940288,
+        "slides": 0.9390201877348157
+      },
+      "input_tokens": 259
     },
     {
       "id": "q122",
       "expected": "slides",
       "route": "slides",
-      "input_tokens": 198,
-      "output_tokens": 11
+      "probabilities": {
+        "both": 0.04003731748885887,
+        "handbook": 0.01033873680292199,
+        "slides": 0.9496239457082192
+      },
+      "input_tokens": 256
     },
     {
       "id": "q123",
       "expected": "slides",
       "route": "handbook",
-      "input_tokens": 201,
-      "output_tokens": 12
+      "probabilities": {
+        "both": 0.21529630970362046,
+        "handbook": 0.6627610241324945,
+        "slides": 0.12194266616388512
+      },
+      "input_tokens": 260
     },
     {
       "id": "q125",
       "expected": "slides",
       "route": "slides",
-      "input_tokens": 198,
-      "output_tokens": 11
+      "probabilities": {
+        "handbook": 0.03865517498717379,
+        "both": 0.11623053477328919,
+        "slides": 0.845114290239537
+      },
+      "input_tokens": 257
     },
     {
       "id": "q126",
       "expected": "slides",
       "route": "slides",
-      "input_tokens": 206,
-      "output_tokens": 6
+      "probabilities": {
+        "handbook": 0.026321787443106502,
+        "both": 0.0848487377127382,
+        "slides": 0.8888294748441553
+      },
+      "input_tokens": 265
     },
     {
       "id": "q127",
       "expected": "slides",
       "route": "slides",
-      "input_tokens": 201,
-      "output_tokens": 11
+      "probabilities": {
+        "both": 0.05819428058702836,
+        "handbook": 0.01908086914417113,
+        "slides": 0.9227248502688005
+      },
+      "input_tokens": 260
     },
     {
       "id": "q129",
       "expected": "slides",
       "route": "slides",
-      "input_tokens": 203,
-      "output_tokens": 11
+      "probabilities": {
+        "handbook": 0.03248224514675525,
+        "slides": 0.8578511678685363,
+        "both": 0.10966658698470841
+      },
+      "input_tokens": 261
     },
     {
       "id": "q130",
       "expected": "slides",
       "route": "slides",
-      "input_tokens": 204,
-      "output_tokens": 11
+      "probabilities": {
+        "both": 0.08867682842838939,
+        "handbook": 0.040774984343554754,
+        "slides": 0.8705481872280558
+      },
+      "input_tokens": 262
     }
   ]
 }

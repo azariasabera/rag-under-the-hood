@@ -20,7 +20,6 @@ def summarize(rows: list[dict]) -> dict:
         "exact": sum(row["route"] == row["expected"] for row in rows),
         "found": sum(row["route"] in (row["expected"], "both") for row in rows),  # "both" also searches the right one
         "mean_input_tokens": round(statistics.mean(row["input_tokens"] for row in rows)),
-        "mean_output_tokens": round(statistics.mean(row["output_tokens"] for row in rows)),
     }
 
 
@@ -31,12 +30,13 @@ if __name__ == "__main__":
 
     rows = []
     for question in load_questions(split, HANDBOOK_TYPES + SLIDE_TYPES):
-        route, reply = choose_route(question["question"])
+        decision = choose_route(question["question"])
+        route = decision.choice
         expected = "slides" if question["type"] in SLIDE_TYPES else "handbook"
         rows.append({"id": question["id"], "expected": expected, "route": route,
-                     "input_tokens": reply.input_tokens, "output_tokens": reply.output_tokens})
+                     "probabilities": decision.probabilities, "input_tokens": decision.input_tokens})
         if route != expected:
-            print(f"{question['id']}: expected {expected}, got {route}: {question['question']}")
+            print(f"{question['id']}: expected {expected}, got {decision.probabilities}: {question['question']}")
 
     summary = summarize(rows)
     path = RESULTS / f"router_{split}.json"

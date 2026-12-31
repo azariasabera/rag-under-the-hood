@@ -23,6 +23,7 @@ from PIL import Image
 from pydantic import BaseModel
 
 from src import colbert, llm, visual
+from src.decision_llm import Decision
 from src.load import SLIDES, load_chunks
 from src.log import get_logger
 from src.router import choose_route
@@ -60,7 +61,7 @@ class Result:
     retrieved: list[str]  # the ids we gave to the LLM
     reply: llm.Reply  # for the tokens and the time
     route: str
-    router_reply: llm.Reply | None  # None if we picked the route ourselves
+    routing: Decision | None  # what the router said, None if we picked the route ourselves
 
 
 def draw_page(page_id: str) -> Image.Image:
@@ -78,9 +79,10 @@ def write_prompt(question: str, chunks: dict[str, str], page_ids: list[str]) -> 
 
 def answer(question: str, route: str | None = None) -> Result:
     """route: handbook, slides or both. None: the router decides."""
-    router_reply = None
+    routing = None
     if route is None:
-        route, router_reply = choose_route(question)
+        routing = choose_route(question)
+        route = routing.choice
 
     n_chunks, n_pages = HOW_MANY[route]
     chunk_ids = [hit.id for hit in colbert.search(question, n_chunks)] if n_chunks else []
@@ -91,14 +93,14 @@ def answer(question: str, route: str | None = None) -> Result:
     images = [draw_page(page_id) for page_id in page_ids]
 
     reply = llm.ask(os.environ["ANSWER_MODEL"], prompt, images, schema=Answer.model_json_schema())
-    return Result(Answer.model_validate_json(reply.text), chunk_ids + page_ids, reply, route, router_reply)
+    return Result(Answer.model_validate_json(reply.text), chunk_ids + page_ids, reply, route, routing)
 
 
 def show(result: Result) -> None:
     logger.info("searched: %s", result.route)
-    for name, reply in [("router", result.router_reply), ("answer", result.reply)]:
-        if reply:
-            logger.info("%s: %d tokens in, %d tokens out", name, reply.input_tokens, reply.output_tokens)
+    if result.routing:
+        logger.info("router: %s, %d tokens in", result.routing.probabilities, result.routing.input_tokens)
+    logger.info("answer: %d tokens in, %d tokens out", result.reply.input_tokens, result.reply.output_tokens)
 
     if not result.answer.answerable:
         print("Not in the documents.")
