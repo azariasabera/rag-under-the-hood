@@ -1,0 +1,1540 @@
+{
+  "split": "dev",
+  "summary": {
+    "all": {
+      "questions": 40,
+      "correct": 33,
+      "refused": 5,
+      "found_everything": 35,
+      "found_and_correct": 32,
+      "claims": 64,
+      "citation_precision": 0.985,
+      "citation_coverage": 0.984,
+      "requests": 2,
+      "input_tokens": 2559,
+      "output_tokens": 111,
+      "llm_seconds": 2.36
+    },
+    "has an answer": {
+      "questions": 37,
+      "correct": 30,
+      "refused": 2,
+      "found_everything": 32,
+      "found_and_correct": 29,
+      "claims": 64,
+      "citation_precision": 0.985,
+      "citation_coverage": 0.984,
+      "requests": 2,
+      "input_tokens": 2626,
+      "output_tokens": 119,
+      "llm_seconds": 2.8
+    },
+    "exact": {
+      "questions": 9,
+      "correct": 9,
+      "refused": 0,
+      "found_everything": 9,
+      "found_and_correct": 9,
+      "claims": 13,
+      "citation_precision": 1.0,
+      "citation_coverage": 1.0,
+      "requests": 2,
+      "input_tokens": 1908,
+      "output_tokens": 104,
+      "llm_seconds": 2.12
+    },
+    "paraphrase": {
+      "questions": 14,
+      "correct": 9,
+      "refused": 1,
+      "found_everything": 12,
+      "found_and_correct": 9,
+      "claims": 25,
+      "citation_precision": 1.0,
+      "citation_coverage": 1.0,
+      "requests": 2,
+      "input_tokens": 1670,
+      "output_tokens": 119,
+      "llm_seconds": 1.65
+    },
+    "multi": {
+      "questions": 6,
+      "correct": 6,
+      "refused": 0,
+      "found_everything": 5,
+      "found_and_correct": 5,
+      "claims": 16,
+      "citation_precision": 1.0,
+      "citation_coverage": 1.0,
+      "requests": 2,
+      "input_tokens": 1663,
+      "output_tokens": 187,
+      "llm_seconds": 2.29
+    },
+    "slide_text": {
+      "questions": 4,
+      "correct": 3,
+      "refused": 0,
+      "found_everything": 3,
+      "found_and_correct": 3,
+      "claims": 5,
+      "citation_precision": 0.8,
+      "citation_coverage": 0.8,
+      "requests": 2,
+      "input_tokens": 5949,
+      "output_tokens": 90,
+      "llm_seconds": 4.02
+    },
+    "slide_visual": {
+      "questions": 4,
+      "correct": 3,
+      "refused": 1,
+      "found_everything": 3,
+      "found_and_correct": 3,
+      "claims": 5,
+      "citation_precision": 1.0,
+      "citation_coverage": 1.0,
+      "requests": 2,
+      "input_tokens": 5710,
+      "output_tokens": 77,
+      "llm_seconds": 4.92
+    },
+    "unanswerable": {
+      "questions": 3,
+      "correct": 3,
+      "refused": 3,
+      "found_everything": 3,
+      "found_and_correct": 3,
+      "claims": 0,
+      "citation_precision": null,
+      "citation_coverage": null,
+      "requests": 2,
+      "input_tokens": 1724,
+      "output_tokens": 17,
+      "llm_seconds": 1.13
+    }
+  },
+  "questions": [
+    {
+      "id": "q003",
+      "type": "exact",
+      "route": "handbook",
+      "retrieved": [
+        "security/product-security/vulnerability-management/sla.md#15",
+        "security/product-security/vulnerability-management/sla.md#16",
+        "security/product-security/vulnerability-management/sla.md#18",
+        "security/product-security/vulnerability-management/sla.md#17",
+        "security/product-security/vulnerability-management/sla.md#14"
+      ],
+      "found_everything": true,
+      "answerable": true,
+      "claims": [
+        {
+          "text": "The SLA due date is calculated as SLA Due Date equals SLA Start Date plus SLA TTR plus Length of SLA Extension.",
+          "sources": [
+            "security/product-security/vulnerability-management/sla.md#15"
+          ],
+          "supported": [
+            0.9821576131413273
+          ]
+        }
+      ],
+      "correct": 0.9884306312560243,
+      "requests": 2,
+      "input_tokens": 1151,
+      "output_tokens": 86,
+      "llm_seconds": 2.12
+    },
+    {
+      "id": "q006",
+      "type": "exact",
+      "route": "handbook",
+      "retrieved": [
+        "security/policies_and_standards/token-management-standard.md#7",
+        "security/policies_and_standards/token-management-standard.md#6",
+        "security/policies_and_standards/token-management-standard.md#9",
+        "security/policies_and_standards/token-management-standard.md#8",
+        "security/policies_and_standards/token-management-standard.md#0"
+      ],
+      "found_everything": true,
+      "answerable": true,
+      "claims": [
+        {
+          "text": "All Impersonation tokens must be approved by the Site Administrator.",
+          "sources": [
+            "security/policies_and_standards/token-management-standard.md#7",
+            "security/policies_and_standards/token-management-standard.md#6"
+          ],
+          "supported": [
+            0.994426279104666,
+            0.9931250143856105
+          ]
+        }
+      ],
+      "correct": 0.9901488735121783,
+      "requests": 2,
+      "input_tokens": 1939,
+      "output_tokens": 97,
+      "llm_seconds": 1.73
+    },
+    {
+      "id": "q009",
+      "type": "exact",
+      "route": "handbook",
+      "retrieved": [
+        "security/password-guidelines.md#19",
+        "security/policies_and_standards/password-standard.md#9",
+        "security/policies_and_standards/password-standard.md#7",
+        "security/password-guidelines.md#22",
+        "security/policies_and_standards/password-standard.md#8"
+      ],
+      "found_everything": true,
+      "answerable": true,
+      "claims": [
+        {
+          "text": "GitLab's standard is Yubico's YubiKey.",
+          "sources": [
+            "security/password-guidelines.md#19"
+          ],
+          "supported": [
+            0.9889522258615229
+          ]
+        }
+      ],
+      "correct": 0.9891972588667796,
+      "requests": 2,
+      "input_tokens": 2078,
+      "output_tokens": 71,
+      "llm_seconds": 0.97
+    },
+    {
+      "id": "q013",
+      "type": "exact",
+      "route": "both",
+      "retrieved": [
+        "support/on-call/_index.md#0",
+        "support/on-call/_index.md#24",
+        "support/on-call/_index.md#9",
+        "support/support-time-off.md#15",
+        "support/support-time-off.md#14",
+        "q4_fy26#10",
+        "q4_fy26#18",
+        "q3_fy26#17"
+      ],
+      "found_everything": true,
+      "answerable": true,
+      "claims": [
+        {
+          "text": "CMOC stands for Communications Manager on-call.",
+          "sources": [
+            "support/on-call/_index.md#0"
+          ],
+          "supported": [
+            0.9910354732646268
+          ]
+        }
+      ],
+      "correct": 0.988045683731799,
+      "requests": 2,
+      "input_tokens": 5144,
+      "output_tokens": 66,
+      "llm_seconds": 4.47
+    },
+    {
+      "id": "q016",
+      "type": "exact",
+      "route": "handbook",
+      "retrieved": [
+        "engineering/infrastructure-platforms/incident-review/_index.md#6",
+        "engineering/infrastructure-platforms/incident-review/_index.md#3",
+        "engineering/infrastructure-platforms/incident-review/_index.md#5",
+        "engineering/infrastructure-platforms/incident-review/_index.md#9",
+        "engineering/infrastructure-platforms/incident-review/_index.md#7"
+      ],
+      "found_everything": true,
+      "answerable": true,
+      "claims": [
+        {
+          "text": "The Bar Raiser approves incident reviews as complete.",
+          "sources": [
+            "engineering/infrastructure-platforms/incident-review/_index.md#3",
+            "engineering/infrastructure-platforms/incident-review/_index.md#6"
+          ],
+          "supported": [
+            0.9886185652775954,
+            0.9093920484102894
+          ]
+        },
+        {
+          "text": "The Bar Raiser upholds high standards in incident reviews.",
+          "sources": [
+            "engineering/infrastructure-platforms/incident-review/_index.md#6"
+          ],
+          "supported": [
+            0.9894250404245197
+          ]
+        },
+        {
+          "text": "The Bar Raiser asks hard questions and probes in ways others have not thought of.",
+          "sources": [
+            "engineering/infrastructure-platforms/incident-review/_index.md#6"
+          ],
+          "supported": [
+            0.990604079488765
+          ]
+        },
+        {
+          "text": "The Bar Raiser ensures corrective actions make sense and are truly what is needed to improve reliability and prevent recurrence.",
+          "sources": [
+            "engineering/infrastructure-platforms/incident-review/_index.md#6"
+          ],
+          "supported": [
+            0.9882168961583666
+          ]
+        }
+      ],
+      "correct": 0.9771155327098742,
+      "requests": 2,
+      "input_tokens": 1377,
+      "output_tokens": 260,
+      "llm_seconds": 1.22
+    },
+    {
+      "id": "q019",
+      "type": "exact",
+      "route": "handbook",
+      "retrieved": [
+        "engineering/releases/patch-releases/index.md#8",
+        "engineering/releases/patch-releases/index.md#11",
+        "support/on-call/_index.md#18",
+        "engineering/releases/patch-releases/index.md#6",
+        "people-group/offboarding/faq.md#1"
+      ],
+      "found_everything": true,
+      "answerable": true,
+      "claims": [
+        {
+          "text": "All patch releases are published on Wednesdays.",
+          "sources": [
+            "engineering/releases/patch-releases/index.md#6"
+          ],
+          "supported": [
+            0.9554393836199001
+          ]
+        }
+      ],
+      "correct": 0.9576291485796907,
+      "requests": 2,
+      "input_tokens": 1141,
+      "output_tokens": 66,
+      "llm_seconds": 8.55
+    },
+    {
+      "id": "q023",
+      "type": "exact",
+      "route": "handbook",
+      "retrieved": [
+        "finance/expenses.md#46",
+        "finance/expenses.md#44",
+        "finance/expenses.md#45",
+        "finance/expenses.md#7",
+        "finance/expenses.md#63"
+      ],
+      "found_everything": true,
+      "answerable": true,
+      "claims": [
+        {
+          "text": "The monthly limit for a coworking space is $700.00.",
+          "sources": [
+            "finance/expenses.md#44"
+          ],
+          "supported": [
+            0.9907757885244496
+          ]
+        }
+      ],
+      "correct": 0.9900627378818976,
+      "requests": 2,
+      "input_tokens": 1564,
+      "output_tokens": 69,
+      "llm_seconds": 4.31
+    },
+    {
+      "id": "q026",
+      "type": "exact",
+      "route": "handbook",
+      "retrieved": [
+        "total-rewards/benefits/general-and-entity-benefits/bv-benefits-netherlands.md#7",
+        "people-group/offboarding/faq.md#13",
+        "people-group/time-off-and-absence/leave-types.md#0",
+        "total-rewards/benefits/general-and-entity-benefits/ltd-benefits-uk.md#30",
+        "total-rewards/benefits/general-and-entity-benefits/gitlab-ireland-ltd.md#3"
+      ],
+      "found_everything": true,
+      "answerable": true,
+      "claims": [
+        {
+          "text": "Vakantiegeld is customary vacation money payment received by Netherlands team members as defined by the government.",
+          "sources": [
+            "total-rewards/benefits/general-and-entity-benefits/bv-benefits-netherlands.md#7"
+          ],
+          "supported": [
+            0.9705837190614435
+          ]
+        },
+        {
+          "text": "Vakantiegeld is paid annually in May.",
+          "sources": [
+            "total-rewards/benefits/general-and-entity-benefits/bv-benefits-netherlands.md#7"
+          ],
+          "supported": [
+            0.9801051647607093
+          ]
+        }
+      ],
+      "correct": 0.9866552528637101,
+      "requests": 2,
+      "input_tokens": 1580,
+      "output_tokens": 150,
+      "llm_seconds": 6.64
+    },
+    {
+      "id": "q029",
+      "type": "exact",
+      "route": "handbook",
+      "retrieved": [
+        "total-rewards/stock-options.md#12",
+        "total-rewards/stock-options.md#6",
+        "total-rewards/stock-options.md#10",
+        "total-rewards/stock-options.md#9",
+        "total-rewards/stock-options.md#8"
+      ],
+      "found_everything": true,
+      "answerable": true,
+      "claims": [
+        {
+          "text": "An offering period consists of a 24-month period.",
+          "sources": [
+            "total-rewards/stock-options.md#12"
+          ],
+          "supported": [
+            0.9815455955258113
+          ]
+        }
+      ],
+      "correct": 0.7960005542709063,
+      "requests": 2,
+      "input_tokens": 1201,
+      "output_tokens": 70,
+      "llm_seconds": 0.71
+    },
+    {
+      "id": "q035",
+      "type": "paraphrase",
+      "route": "handbook",
+      "retrieved": [
+        "leadership/underperformance.md#5",
+        "hiring/conducting-a-gitlab-interview.md#25",
+        "hiring/conducting-a-gitlab-interview.md#18",
+        "hiring/candidate-faq/_index.md#5",
+        "leadership/underperformance.md#7"
+      ],
+      "found_everything": true,
+      "answerable": true,
+      "claims": [
+        {
+          "text": "Candidates who refuse to turn on their camera without reasonable explanation are a sign to watch for.",
+          "sources": [
+            "hiring/conducting-a-gitlab-interview.md#18"
+          ],
+          "supported": [
+            0.9780937972845649
+          ]
+        },
+        {
+          "text": "Visual glitches that might suggest deepfake technology are a sign to watch for.",
+          "sources": [
+            "hiring/conducting-a-gitlab-interview.md#18"
+          ],
+          "supported": [
+            0.9750577056570894
+          ]
+        },
+        {
+          "text": "Multiple voices or people appearing to coach the candidate are a sign to watch for.",
+          "sources": [
+            "hiring/conducting-a-gitlab-interview.md#18"
+          ],
+          "supported": [
+            0.981698166213052
+          ]
+        },
+        {
+          "text": "Inconsistent responses compared to written materials are a sign to watch for.",
+          "sources": [
+            "hiring/conducting-a-gitlab-interview.md#18"
+          ],
+          "supported": [
+            0.983218757687431
+          ]
+        },
+        {
+          "text": "Reluctance to discuss background details that were in their application is a sign to watch for.",
+          "sources": [
+            "hiring/conducting-a-gitlab-interview.md#18"
+          ],
+          "supported": [
+            0.9739303302591993
+          ]
+        }
+      ],
+      "correct": 0.9850435628188843,
+      "requests": 2,
+      "input_tokens": 1359,
+      "output_tokens": 301,
+      "llm_seconds": 9.79
+    },
+    {
+      "id": "q038",
+      "type": "paraphrase",
+      "route": "handbook",
+      "retrieved": [
+        "hiring/candidate-faq/_index.md#16",
+        "hiring/conducting-a-gitlab-interview.md#26",
+        "hiring/referral-process.md#2",
+        "hiring/conducting-a-gitlab-interview.md#25",
+        "hiring/referral-process.md#0"
+      ],
+      "found_everything": true,
+      "answerable": true,
+      "claims": [
+        {
+          "text": "Three references will be requested during the hiring process.",
+          "sources": [
+            "hiring/candidate-faq/_index.md#16"
+          ],
+          "supported": [
+            0.9682990179563002
+          ]
+        },
+        {
+          "text": "At least one of the references needs to be a past manager.",
+          "sources": [
+            "hiring/candidate-faq/_index.md#16"
+          ],
+          "supported": [
+            0.9106323651704726
+          ]
+        }
+      ],
+      "correct": 0.5845602401418074,
+      "requests": 2,
+      "input_tokens": 1980,
+      "output_tokens": 119,
+      "llm_seconds": 4.82
+    },
+    {
+      "id": "q041",
+      "type": "paraphrase",
+      "route": "handbook",
+      "retrieved": [
+        "hiring/talent-acquisition-framework/internal-hiring-process.md#0",
+        "hiring/talent-acquisition-framework/internal-hiring-process.md#8",
+        "hiring/referral-process.md#4",
+        "hiring/talent-acquisition-framework/internal-hiring-process.md#6",
+        "hiring/talent-acquisition-framework/internal-hiring-process.md#4"
+      ],
+      "found_everything": true,
+      "answerable": true,
+      "claims": [
+        {
+          "text": "The time in role eligibility for a BDR is 12 months.",
+          "sources": [
+            "hiring/talent-acquisition-framework/internal-hiring-process.md#0"
+          ],
+          "supported": [
+            0.9791299345896873
+          ]
+        }
+      ],
+      "correct": 0.9549050302742623,
+      "requests": 2,
+      "input_tokens": 2216,
+      "output_tokens": 79,
+      "llm_seconds": 1.15
+    },
+    {
+      "id": "q045",
+      "type": "paraphrase",
+      "route": "handbook",
+      "retrieved": [
+        "people-group/time-off-and-absence/time-off-types.md#41",
+        "people-group/time-off-and-absence/time-off-types.md#40",
+        "people-group/time-off-and-absence/time-off-types.md#39",
+        "people-group/time-off-and-absence/time-off-types.md#37",
+        "total-rewards/benefits/general-and-entity-benefits/ltd-benefits-uk.md#27"
+      ],
+      "found_everything": true,
+      "answerable": true,
+      "claims": [
+        {
+          "text": "Eligible team members will receive 100% of their weekly wages through paid leave while on jury duty unless the absence exceeds 25 working days.",
+          "sources": [
+            "people-group/time-off-and-absence/time-off-types.md#41"
+          ],
+          "supported": [
+            0.5048464210917447
+          ]
+        }
+      ],
+      "correct": 0.5497775334634087,
+      "requests": 2,
+      "input_tokens": 1422,
+      "output_tokens": 99,
+      "llm_seconds": 1.05
+    },
+    {
+      "id": "q048",
+      "type": "paraphrase",
+      "route": "handbook",
+      "retrieved": [
+        "people-group/general-onboarding/onboarding-buddies.md#7",
+        "people-group/general-onboarding/onboarding-buddies.md#4",
+        "people-group/general-onboarding/onboarding-buddies.md#6",
+        "people-group/general-onboarding/onboarding-buddies.md#2",
+        "people-group/general-onboarding/onboarding-buddies.md#1"
+      ],
+      "found_everything": true,
+      "answerable": true,
+      "claims": [
+        {
+          "text": "Ideally an onboarding buddy has been at GitLab longer than 3 months.",
+          "sources": [
+            "people-group/general-onboarding/onboarding-buddies.md#6"
+          ],
+          "supported": [
+            0.9817981995189804
+          ]
+        },
+        {
+          "text": "An onboarding buddy should share the same department or division with the onboarding team member.",
+          "sources": [
+            "people-group/general-onboarding/onboarding-buddies.md#6"
+          ],
+          "supported": [
+            0.9556007860970076
+          ]
+        },
+        {
+          "text": "An onboarding buddy should share a similar timezone.",
+          "sources": [
+            "people-group/general-onboarding/onboarding-buddies.md#6"
+          ],
+          "supported": [
+            0.9769924249351509
+          ]
+        },
+        {
+          "text": "An onboarding buddy should be available during the first two weeks with no major PTO events or leave.",
+          "sources": [
+            "people-group/general-onboarding/onboarding-buddies.md#6"
+          ],
+          "supported": [
+            0.9749662530066706
+          ]
+        },
+        {
+          "text": "An onboarding buddy should be someone who can support the adjustment to GitLab and knows a bit about the applications and tools.",
+          "sources": [
+            "people-group/general-onboarding/onboarding-buddies.md#6"
+          ],
+          "supported": [
+            0.970884611150054
+          ]
+        }
+      ],
+      "correct": 0.9790853789324777,
+      "requests": 2,
+      "input_tokens": 2087,
+      "output_tokens": 321,
+      "llm_seconds": 1.27
+    },
+    {
+      "id": "q051",
+      "type": "paraphrase",
+      "route": "handbook",
+      "retrieved": [
+        "people-group/offboarding/faq.md#30",
+        "finance/expenses.md#49",
+        "finance/expenses.md#48",
+        "finance/expenses.md#63",
+        "finance/accounts-payable/corp-credit-cards.md#15"
+      ],
+      "found_everything": true,
+      "answerable": true,
+      "claims": [
+        {
+          "text": "Home Office Items under $1000 USD per item do not need to get returned when you leave the company.",
+          "sources": [
+            "people-group/offboarding/faq.md#30"
+          ],
+          "supported": [
+            0.9858565744453168
+          ]
+        },
+        {
+          "text": "Items that cost GitLab $1000 USD or more per item are classed as company property and must be returned if you leave the company.",
+          "sources": [
+            "people-group/offboarding/faq.md#30"
+          ],
+          "supported": [
+            0.9751590921536245
+          ]
+        }
+      ],
+      "correct": 0.9764841975789412,
+      "requests": 2,
+      "input_tokens": 1353,
+      "output_tokens": 149,
+      "llm_seconds": 2.29
+    },
+    {
+      "id": "q055",
+      "type": "paraphrase",
+      "route": "handbook",
+      "retrieved": [
+        "total-rewards/stock-options.md#26",
+        "total-rewards/stock-options.md#19",
+        "total-rewards/stock-options.md#21",
+        "total-rewards/stock-options.md#0",
+        "total-rewards/stock-options.md#27"
+      ],
+      "found_everything": true,
+      "answerable": true,
+      "claims": [
+        {
+          "text": "If not otherwise expired, your stock options expire 10 years after they were issued.",
+          "sources": [
+            "total-rewards/stock-options.md#26"
+          ],
+          "supported": [
+            0.9536871217836833
+          ]
+        }
+      ],
+      "correct": 0.9603246922533931,
+      "requests": 2,
+      "input_tokens": 1524,
+      "output_tokens": 75,
+      "llm_seconds": 6.02
+    },
+    {
+      "id": "q058",
+      "type": "paraphrase",
+      "route": "handbook",
+      "retrieved": [
+        "leadership/skip-levels.md#2",
+        "security/security-assurance/governance/sec-awareness-training.md#6",
+        "finance/accounts-payable/corp-credit-cards.md#21",
+        "leadership/skip-levels.md#0",
+        "leadership/effective-delegation.md#6"
+      ],
+      "found_everything": true,
+      "answerable": true,
+      "claims": [
+        {
+          "text": "Skip level meetings should be held at least quarterly.",
+          "sources": [
+            "leadership/skip-levels.md#2"
+          ],
+          "supported": [
+            0.9908664101540458
+          ]
+        }
+      ],
+      "correct": 0.9728318280087511,
+      "requests": 2,
+      "input_tokens": 1630,
+      "output_tokens": 64,
+      "llm_seconds": 3.87
+    },
+    {
+      "id": "q061",
+      "type": "paraphrase",
+      "route": "handbook",
+      "retrieved": [
+        "finance/expenses.md#18",
+        "finance/expenses.md#17",
+        "total-rewards/benefits/general-and-entity-benefits/_index.md#17",
+        "finance/travel/_index.md#8",
+        "finance/expenses.md#37"
+      ],
+      "found_everything": true,
+      "answerable": true,
+      "claims": [
+        {
+          "text": "Business class is permitted for international flights exceeding 8 hours of consecutive flight time for frequent travelers meeting specific conditions.",
+          "sources": [
+            "finance/expenses.md#18"
+          ],
+          "supported": [
+            0.9759895287321352
+          ]
+        }
+      ],
+      "correct": 0.2782954956523022,
+      "requests": 2,
+      "input_tokens": 1280,
+      "output_tokens": 75,
+      "llm_seconds": 0.82
+    },
+    {
+      "id": "q065",
+      "type": "paraphrase",
+      "route": "handbook",
+      "retrieved": [
+        "legal/anti-corruption-policy.md#6",
+        "finance/expenses.md#62",
+        "finance/expenses.md#30",
+        "finance/accounts-payable/corp-credit-cards.md#13",
+        "legal/anti-corruption-policy.md#7"
+      ],
+      "found_everything": false,
+      "answerable": false,
+      "claims": [],
+      "correct": 0.0,
+      "requests": 2,
+      "input_tokens": 1566,
+      "output_tokens": 17,
+      "llm_seconds": 0.76
+    },
+    {
+      "id": "q068",
+      "type": "paraphrase",
+      "route": "handbook",
+      "retrieved": [
+        "security/password-guidelines.md#22",
+        "security/password-guidelines.md#19",
+        "security/password-guidelines.md#21",
+        "security/password-guidelines.md#20",
+        "support/workflows/ticket_lifecycle.md#11"
+      ],
+      "found_everything": true,
+      "answerable": true,
+      "claims": [
+        {
+          "text": "If any systems provide an option to use SMS text as a second factor, this is highly discouraged.",
+          "sources": [
+            "security/password-guidelines.md#19"
+          ],
+          "supported": [
+            0.9655314767690653
+          ]
+        }
+      ],
+      "correct": 0.30980010939854197,
+      "requests": 2,
+      "input_tokens": 1888,
+      "output_tokens": 76,
+      "llm_seconds": 0.98
+    },
+    {
+      "id": "q071",
+      "type": "paraphrase",
+      "route": "handbook",
+      "retrieved": [
+        "security/product-security/vulnerability-management/sla-exceptions.md#8",
+        "security/product-security/vulnerability-management/sla-exceptions.md#14",
+        "engineering/infrastructure-platforms/incident-review/_index.md#8",
+        "engineering/releases/patch-releases/index.md#4",
+        "engineering/releases/patch-releases/index.md#5"
+      ],
+      "found_everything": false,
+      "answerable": true,
+      "claims": [
+        {
+          "text": "For vulnerabilities in 3rd party (non-GitLab) dependencies, the SLA remediation timeframe re-starts once a patch/fix is released/published.",
+          "sources": [
+            "security/product-security/vulnerability-management/sla-exceptions.md#8"
+          ],
+          "supported": [
+            0.9460480099647058
+          ]
+        }
+      ],
+      "correct": 0.2846501795161241,
+      "requests": 2,
+      "input_tokens": 1809,
+      "output_tokens": 95,
+      "llm_seconds": 1.22
+    },
+    {
+      "id": "q075",
+      "type": "paraphrase",
+      "route": "handbook",
+      "retrieved": [
+        "engineering/releases/patch-releases/index.md#9",
+        "engineering/releases/monthly-releases/index.md#0",
+        "engineering/releases/patch-releases/index.md#8",
+        "engineering/releases/patch-releases/index.md#2",
+        "engineering/releases/patch-releases/index.md#3"
+      ],
+      "found_everything": true,
+      "answerable": true,
+      "claims": [
+        {
+          "text": "Out-of-band patches must never be used to accommodate missed deadlines or bypass standard release policy.",
+          "sources": [
+            "engineering/releases/patch-releases/index.md#9"
+          ],
+          "supported": [
+            0.938801096558701
+          ]
+        },
+        {
+          "text": "Patch releases do not include new features or feature flag enables.",
+          "sources": [
+            "engineering/releases/patch-releases/index.md#2"
+          ],
+          "supported": [
+            0.9805359991813722
+          ]
+        },
+        {
+          "text": "Patch releases do not include changes requested due to missed monthly release deadlines.",
+          "sources": [
+            "engineering/releases/patch-releases/index.md#2"
+          ],
+          "supported": [
+            0.9782930764720655
+          ]
+        }
+      ],
+      "correct": 0.9750259579648561,
+      "requests": 2,
+      "input_tokens": 1467,
+      "output_tokens": 122,
+      "llm_seconds": 5.45
+    },
+    {
+      "id": "q078",
+      "type": "paraphrase",
+      "route": "handbook",
+      "retrieved": [
+        "support/on-call/_index.md#6",
+        "support/on-call/_index.md#5",
+        "support/on-call/_index.md#23",
+        "support/on-call/_index.md#7",
+        "support/on-call/_index.md#4"
+      ],
+      "found_everything": true,
+      "answerable": true,
+      "claims": [
+        {
+          "text": "A 15 minute break during active troubleshooting can be a good way to reset.",
+          "sources": [
+            "support/on-call/_index.md#6"
+          ],
+          "supported": [
+            0.9790049667587412
+          ]
+        }
+      ],
+      "correct": 0.24614133601587018,
+      "requests": 2,
+      "input_tokens": 1798,
+      "output_tokens": 73,
+      "llm_seconds": 2.02
+    },
+    {
+      "id": "q083",
+      "type": "multi",
+      "route": "handbook",
+      "retrieved": [
+        "total-rewards/benefits/general-and-entity-benefits/gitlab-ireland-ltd.md#4",
+        "total-rewards/benefits/general-and-entity-benefits/ltd-benefits-uk.md#5",
+        "total-rewards/benefits/general-and-entity-benefits/bv-benefits-netherlands.md#5",
+        "finance/expenses.md#57",
+        "finance/expenses.md#75"
+      ],
+      "found_everything": true,
+      "answerable": true,
+      "claims": [
+        {
+          "text": "GitLab will reimburse up to £120 for corrective lenses specifically required for display screen work in the UK.",
+          "sources": [
+            "total-rewards/benefits/general-and-entity-benefits/ltd-benefits-uk.md#5"
+          ],
+          "supported": [
+            0.9658658826583135
+          ]
+        },
+        {
+          "text": "GitLab will reimburse up to EUR 250 combined for corrective eyewear and an eye test required in connection with screen use in the Netherlands.",
+          "sources": [
+            "total-rewards/benefits/general-and-entity-benefits/bv-benefits-netherlands.md#5"
+          ],
+          "supported": [
+            0.9779344209595409
+          ]
+        },
+        {
+          "text": "GitLab will reimburse up to €140 for computer glasses in Ireland if medically required for VDU use only.",
+          "sources": [
+            "total-rewards/benefits/general-and-entity-benefits/gitlab-ireland-ltd.md#4"
+          ],
+          "supported": [
+            0.9796565496213101
+          ]
+        }
+      ],
+      "correct": 0.9659555045904185,
+      "requests": 2,
+      "input_tokens": 1602,
+      "output_tokens": 244,
+      "llm_seconds": 1.16
+    },
+    {
+      "id": "q086",
+      "type": "multi",
+      "route": "handbook",
+      "retrieved": [
+        "total-rewards/benefits/general-and-entity-benefits/bv-benefits-netherlands.md#7",
+        "total-rewards/benefits/general-and-entity-benefits/ltd-benefits-uk.md#29",
+        "total-rewards/benefits/general-and-entity-benefits/bv-benefits-netherlands.md#23",
+        "finance/expenses.md#75",
+        "total-rewards/benefits/general-and-entity-benefits/ltd-benefits-uk.md#27"
+      ],
+      "found_everything": true,
+      "answerable": true,
+      "claims": [
+        {
+          "text": "UK team members are entitled to 28 days total, which includes 20 days annual leave and 8 public holidays, as per statutory requirements.",
+          "sources": [
+            "total-rewards/benefits/general-and-entity-benefits/ltd-benefits-uk.md#29"
+          ],
+          "supported": [
+            0.9534173057517774
+          ]
+        },
+        {
+          "text": "Dutch team members are entitled to a minimum of 20 vacation days annually as per statutory requirements.",
+          "sources": [
+            "total-rewards/benefits/general-and-entity-benefits/bv-benefits-netherlands.md#23"
+          ],
+          "supported": [
+            0.9764050546595078
+          ]
+        }
+      ],
+      "correct": 0.9860374082745701,
+      "requests": 2,
+      "input_tokens": 1686,
+      "output_tokens": 171,
+      "llm_seconds": 2.8
+    },
+    {
+      "id": "q089",
+      "type": "multi",
+      "route": "handbook",
+      "retrieved": [
+        "finance/expenses.md#58",
+        "support/on-call/_index.md#30",
+        "finance/expenses.md#65",
+        "finance/accounts-payable/corp-credit-cards.md#15",
+        "finance/expenses.md#57"
+      ],
+      "found_everything": true,
+      "answerable": true,
+      "claims": [
+        {
+          "text": "The reimbursement policy limit for home internet is set at $100.",
+          "sources": [
+            "finance/expenses.md#57"
+          ],
+          "supported": [
+            0.953254393739365
+          ]
+        },
+        {
+          "text": "The reimbursement policy limit for mobile phone service is set at $100.",
+          "sources": [
+            "finance/expenses.md#65"
+          ],
+          "supported": [
+            0.9416080396105494
+          ]
+        }
+      ],
+      "correct": 0.9276529889582078,
+      "requests": 2,
+      "input_tokens": 1498,
+      "output_tokens": 117,
+      "llm_seconds": 6.11
+    },
+    {
+      "id": "q093",
+      "type": "multi",
+      "route": "handbook",
+      "retrieved": [
+        "legal/policies/gifts-contributions.md#6",
+        "legal/policies/gifts-contributions.md#5",
+        "legal/policies/gifts-contributions.md#1",
+        "legal/anti-corruption-policy.md#7",
+        "legal/policies/gifts-contributions.md#8"
+      ],
+      "found_everything": true,
+      "answerable": true,
+      "claims": [
+        {
+          "text": "The total value of gifts or entertainment provided to a U.S. government official cannot exceed $20 USD per person per event.",
+          "sources": [
+            "legal/policies/gifts-contributions.md#5"
+          ],
+          "supported": [
+            0.9777663664268436
+          ]
+        },
+        {
+          "text": "The combined total value of all gifts and entertainment provided to the same U.S. government official cannot exceed $50 USD per calendar year.",
+          "sources": [
+            "legal/policies/gifts-contributions.md#5"
+          ],
+          "supported": [
+            0.9697402200260506
+          ]
+        },
+        {
+          "text": "For standard prospects, the maximum incentive is $25 USD per incentive under the marketing promotional activities exception.",
+          "sources": [
+            "legal/policies/gifts-contributions.md#6"
+          ],
+          "supported": [
+            0.9751767796230095
+          ]
+        },
+        {
+          "text": "For standard prospects, the maximum is 3 incentives per person per calendar year.",
+          "sources": [
+            "legal/policies/gifts-contributions.md#6"
+          ],
+          "supported": [
+            0.952480984022968
+          ]
+        },
+        {
+          "text": "For standard prospects, the maximum is $75 USD total per person per calendar year.",
+          "sources": [
+            "legal/policies/gifts-contributions.md#6"
+          ],
+          "supported": [
+            0.901309216410881
+          ]
+        }
+      ],
+      "correct": 0.9887596565398576,
+      "requests": 2,
+      "input_tokens": 2033,
+      "output_tokens": 316,
+      "llm_seconds": 4.34
+    },
+    {
+      "id": "q096",
+      "type": "multi",
+      "route": "handbook",
+      "retrieved": [
+        "total-rewards/benefits/general-and-entity-benefits/ltd-benefits-uk.md#30",
+        "people-group/time-off-and-absence/time-off-types.md#17",
+        "total-rewards/benefits/general-and-entity-benefits/bv-benefits-netherlands.md#7",
+        "people-group/time-off-and-absence/time-off-types.md#25",
+        "total-rewards/benefits/general-and-entity-benefits/gitlab-ireland-ltd.md#8"
+      ],
+      "found_everything": false,
+      "answerable": true,
+      "claims": [
+        {
+          "text": "In the UK, Statutory Sick Pay is available for up to 28 weeks.",
+          "sources": [
+            "total-rewards/benefits/general-and-entity-benefits/ltd-benefits-uk.md#30"
+          ],
+          "supported": [
+            0.9884002784129226
+          ]
+        },
+        {
+          "text": "In the Netherlands, statutory sick leave is available for up to 104 weeks.",
+          "sources": [
+            "total-rewards/benefits/general-and-entity-benefits/bv-benefits-netherlands.md#7"
+          ],
+          "supported": [
+            0.9632183731580954
+          ]
+        }
+      ],
+      "correct": 0.703527578814936,
+      "requests": 2,
+      "input_tokens": 1736,
+      "output_tokens": 154,
+      "llm_seconds": 1.78
+    },
+    {
+      "id": "q099",
+      "type": "multi",
+      "route": "handbook",
+      "retrieved": [
+        "support/on-call/_index.md#19",
+        "support/on-call/_index.md#18",
+        "support/support-time-off.md#14",
+        "support/on-call/_index.md#9",
+        "support/on-call/_index.md#20"
+      ],
+      "found_everything": true,
+      "answerable": true,
+      "claims": [
+        {
+          "text": "For APAC, on-call shifts begin on Tuesday and end on Monday.",
+          "sources": [
+            "support/on-call/_index.md#18"
+          ],
+          "supported": [
+            0.9665698104727686
+          ]
+        },
+        {
+          "text": "Support Engineer shifts are 4-hour long shifts.",
+          "sources": [
+            "support/on-call/_index.md#19"
+          ],
+          "supported": [
+            0.8276633526032913
+          ]
+        }
+      ],
+      "correct": 0.98843976687628,
+      "requests": 2,
+      "input_tokens": 1425,
+      "output_tokens": 120,
+      "llm_seconds": 1.44
+    },
+    {
+      "id": "q103",
+      "type": "slide_text",
+      "route": "slides",
+      "retrieved": [
+        "q3_fy27#21",
+        "q4_fy26#27",
+        "q3_fy27#7",
+        "q3_fy27#28",
+        "q3_fy27#18"
+      ],
+      "found_everything": true,
+      "answerable": true,
+      "claims": [
+        {
+          "text": "GitLab repurchased approximately 3.1 million shares in Q3.",
+          "sources": [
+            "q3_fy27#21"
+          ],
+          "supported": [
+            0.9609262915557888
+          ]
+        },
+        {
+          "text": "Approximately $101 million remains under the current authorization.",
+          "sources": [
+            "q3_fy27#21"
+          ],
+          "supported": [
+            0.9739845154482669
+          ]
+        }
+      ],
+      "correct": 0.9747748163403692,
+      "requests": 2,
+      "input_tokens": 5957,
+      "output_tokens": 116,
+      "llm_seconds": 2.43
+    },
+    {
+      "id": "q106",
+      "type": "slide_text",
+      "route": "slides",
+      "retrieved": [
+        "q1_fy27#8",
+        "q2_fy27#4",
+        "q1_fy27#9",
+        "q2_fy27#17",
+        "q3_fy27#19"
+      ],
+      "found_everything": true,
+      "answerable": true,
+      "claims": [
+        {
+          "text": "The top 10 US bank saved an average of 1.5 hours per developer per task in its Duo Agent Platform pilot.",
+          "sources": [
+            "q1_fy27#8"
+          ],
+          "supported": [
+            0.9880784840994206
+          ]
+        }
+      ],
+      "correct": 0.9928175838306604,
+      "requests": 2,
+      "input_tokens": 5946,
+      "output_tokens": 80,
+      "llm_seconds": 6.89
+    },
+    {
+      "id": "q109",
+      "type": "slide_text",
+      "route": "slides",
+      "retrieved": [
+        "q4_fy26#27",
+        "q3_fy27#30",
+        "q1_fy27#16",
+        "q2_fy27#23",
+        "q2_fy27#16"
+      ],
+      "found_everything": false,
+      "answerable": true,
+      "claims": [
+        {
+          "text": "In its Q1 FY27 presentation, GitLab forecasted full-year fiscal 2027 revenue between $1,099 million and $1,118 million.",
+          "sources": [
+            "q1_fy27#16"
+          ],
+          "supported": [
+            0.008314551014520428
+          ]
+        }
+      ],
+      "correct": 0.024955475101724824,
+      "requests": 2,
+      "input_tokens": 5958,
+      "output_tokens": 92,
+      "llm_seconds": 2.82
+    },
+    {
+      "id": "q113",
+      "type": "slide_text",
+      "route": "slides",
+      "retrieved": [
+        "q2_fy27#9",
+        "q3_fy27#14",
+        "q3_fy27#4",
+        "q2_fy27#3",
+        "q2_fy27#14"
+      ],
+      "found_everything": true,
+      "answerable": true,
+      "claims": [
+        {
+          "text": "Calculated billings grew by 24 percent in Q2 FY27.",
+          "sources": [
+            "q2_fy27#9"
+          ],
+          "supported": [
+            0.9811636614258626
+          ]
+        }
+      ],
+      "correct": 0.9848911127200409,
+      "requests": 2,
+      "input_tokens": 5936,
+      "output_tokens": 70,
+      "llm_seconds": 5.22
+    },
+    {
+      "id": "q118",
+      "type": "slide_visual",
+      "route": "slides",
+      "retrieved": [
+        "q3_fy27#7",
+        "q1_fy27#18",
+        "q3_fy27#4",
+        "q3_fy27#21",
+        "q4_fy26#27"
+      ],
+      "found_everything": true,
+      "answerable": true,
+      "claims": [
+        {
+          "text": "GitLab's run-rate revenue in Q1 FY27 was $1,057 million.",
+          "sources": [
+            "q1_fy27#18"
+          ],
+          "supported": [
+            0.9816281277803119
+          ]
+        }
+      ],
+      "correct": 0.9875444400938875,
+      "requests": 2,
+      "input_tokens": 5942,
+      "output_tokens": 77,
+      "llm_seconds": 14.93
+    },
+    {
+      "id": "q121",
+      "type": "slide_visual",
+      "route": "slides",
+      "retrieved": [
+        "q3_fy26#35",
+        "q3_fy27#34",
+        "q3_fy27#21",
+        "q3_fy26#19",
+        "q4_fy26#36"
+      ],
+      "found_everything": false,
+      "answerable": false,
+      "claims": [],
+      "correct": 0.0,
+      "requests": 2,
+      "input_tokens": 5953,
+      "output_tokens": 17,
+      "llm_seconds": 3.1
+    },
+    {
+      "id": "q124",
+      "type": "slide_visual",
+      "route": "slides",
+      "retrieved": [
+        "q3_fy26#8",
+        "q4_fy26#15",
+        "q1_fy27#4",
+        "q2_fy27#6",
+        "q4_fy26#13"
+      ],
+      "found_everything": true,
+      "answerable": true,
+      "claims": [
+        {
+          "text": "Indeed is shown as a GitLab Ultimate expansion.",
+          "sources": [
+            "q3_fy26#8"
+          ],
+          "supported": [
+            0.9924200475910218
+          ]
+        },
+        {
+          "text": "SBI is shown as a GitLab Ultimate expansion.",
+          "sources": [
+            "q3_fy26#8"
+          ],
+          "supported": [
+            0.8367576176730686
+          ]
+        },
+        {
+          "text": "Currys is shown as a GitLab Ultimate expansion.",
+          "sources": [
+            "q3_fy26#8"
+          ],
+          "supported": [
+            0.9930104127843999
+          ]
+        }
+      ],
+      "correct": 0.9190106454590623,
+      "requests": 2,
+      "input_tokens": 5929,
+      "output_tokens": 147,
+      "llm_seconds": 3.63
+    },
+    {
+      "id": "q128",
+      "type": "slide_visual",
+      "route": "both",
+      "retrieved": [
+        "finance/expenses.md#43",
+        "total-rewards/stock-options.md#3",
+        "finance/expenses.md#18",
+        "finance/expenses.md#45",
+        "finance/expenses.md#3",
+        "q2_fy27#14",
+        "q2_fy27#20",
+        "q3_fy27#27"
+      ],
+      "found_everything": true,
+      "answerable": true,
+      "claims": [
+        {
+          "text": "In the illustration of Flex revenue recognition, Q3 has the most usage above the reserved floor.",
+          "sources": [
+            "q2_fy27#14"
+          ],
+          "supported": [
+            0.9870122677269996
+          ]
+        }
+      ],
+      "correct": 0.9897900229055041,
+      "requests": 2,
+      "input_tokens": 5016,
+      "output_tokens": 67,
+      "llm_seconds": 6.22
+    },
+    {
+      "id": "q133",
+      "type": "unanswerable",
+      "route": "handbook",
+      "retrieved": [
+        "total-rewards/stock-options.md#26",
+        "people-group/time-off-and-absence/leave-types.md#15",
+        "total-rewards/stock-options.md#19",
+        "security/policies_and_standards/token-management-standard.md#9",
+        "people-group/time-off-and-absence/time-off-types.md#13"
+      ],
+      "found_everything": true,
+      "answerable": false,
+      "claims": [],
+      "correct": 1.0,
+      "requests": 2,
+      "input_tokens": 1588,
+      "output_tokens": 17,
+      "llm_seconds": 1.13
+    },
+    {
+      "id": "q136",
+      "type": "unanswerable",
+      "route": "handbook",
+      "retrieved": [
+        "total-rewards/benefits/general-and-entity-benefits/ltd-benefits-uk.md#20",
+        "total-rewards/benefits/general-and-entity-benefits/ltd-benefits-uk.md#21",
+        "total-rewards/benefits/general-and-entity-benefits/ltd-benefits-uk.md#22",
+        "total-rewards/benefits/general-and-entity-benefits/bv-benefits-netherlands.md#15",
+        "total-rewards/benefits/general-and-entity-benefits/ltd-benefits-uk.md#23"
+      ],
+      "found_everything": true,
+      "answerable": false,
+      "claims": [],
+      "correct": 1.0,
+      "requests": 2,
+      "input_tokens": 1823,
+      "output_tokens": 17,
+      "llm_seconds": 1.15
+    },
+    {
+      "id": "q139",
+      "type": "unanswerable",
+      "route": "handbook",
+      "retrieved": [
+        "hiring/candidate-faq/_index.md#12",
+        "hiring/candidate-faq/_index.md#16",
+        "hiring/candidate-faq/_index.md#1",
+        "hiring/talent-acquisition-framework/internal-hiring-process.md#3",
+        "hiring/candidate-faq/_index.md#11"
+      ],
+      "found_everything": true,
+      "answerable": false,
+      "claims": [],
+      "correct": 1.0,
+      "requests": 2,
+      "input_tokens": 1761,
+      "output_tokens": 17,
+      "llm_seconds": 1.02
+    }
+  ]
+}
