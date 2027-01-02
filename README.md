@@ -59,7 +59,7 @@ From the slides I prepared 22 test questions. 11 of them were from the pictures 
 | Text: ColBERT | 0.727 | 0.727 | 0.742 | 0.552 |
 | **Pictures: ColBERT on image patches** | 0.727 | 0.818 | 0.619 | 0.591 |
 
-*Text: the answer is in the slide's text (11 questions). Picture: the answer is only visible in the picture (11 questions).*
+*Text: the answer is in the slide's text (11 questions). Picture: the answer is only visible in the picture (11 questions). Measured without the quarter boost described below.*
 
 **Pictures did not beat text at finding the right page.** I expected them to win on charts. But a chart page still has a title, like "Run-Rate Revenue", and it seems enough to find it. The number itself is missing from the text, so I expect pictures to matter more in the next step, when an LLM has to read the answer.
 
@@ -71,13 +71,17 @@ A small model (router) picks the handbook, the slides or both. The best 5 chunks
 | | Correct answers |
 |---|---|
 | Handbook | 58 of 71 |
-| Slides | 15 of 22 |
+| Slides | 17 of 22 |
 | No answer in the documents (it should say so) | 9 of 9 |
-| **All** | **82 of 102** |
+| **All** | **84 of 102** |
 
-97% of the citations support their claim.
+93% of the citations support their claim.
 
-**Most mistakes start in the search.** When search found everything the LLM needed, 72 of 79 answers were correct. When something was missing, 1 of 14 was. Then the LLM mostly said it could not find the answer.
+**Most mistakes start in the search.** When search found everything the LLM needed, 74 of 80 answers were correct. When something was missing, 1 of 13 was. Then the LLM mostly said it could not find the answer.
+
+**Naming the quarter helps the slide search.** The five slide decks used for this project look almost the same, so the search sometimes picked slides from the wrong quarter. Now a simple rule reads the quarter and the year from the question, and gives those decks a boost. Other decks can still win, because an answer is sometimes in a later deck (I do RRF with the full search). This took the slides from 15 to 17 correct out of 22, which is a small difference on a small test. Citations got a bit worse: before the boost, 97% supported their claim.
+
+The rule only knows fixed ways of writing, like "Q2 FY27" or "second quarter", and not "last quarter". A better way would be to let a small LLM read the quarter from the question, for future improvements.
 
 **Always searching both sources did not help.** I expected fewer mistakes when removing the router and giving the LLM the top 5 handbook chunks and the top 3 slides every time. However, the result was the same, for almost twice the tokens:
 
@@ -85,6 +89,8 @@ A small model (router) picks the handbook, the slides or both. The best 5 chunks
 |---|---|---|---|
 | Choose the source first | 82 of 102 | 13 of 20 | 2,566 |
 | Always search both | 82 of 102 | 13 of 20 | 4,738 |
+
+*I measured both rows before I added the quarter boost.*
 
 **I checked the judge too.** On 40 answers, it first marked many good ones as wrong, because it wanted every detail of my reference answer. I rewrote its rule and labelled 20 new answers before it saw them. We agreed on all 20 about whether the answer was correct.
 
@@ -126,7 +132,6 @@ The first three models run on my laptop. The picture model needs a GPU, so [this
 
 ## Next
 
-- [ ] Find the slide of the right quarter: the five decks look almost the same
 - [ ] Make the search available to other AI tools through MCP
 
 ## Data and license
