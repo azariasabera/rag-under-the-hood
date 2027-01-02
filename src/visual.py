@@ -11,6 +11,7 @@ The search at the bottom runs on my laptop, with the saved tables in data/cache/
 """
 
 import json
+import re
 from functools import cache
 from pathlib import Path
 
@@ -118,12 +119,82 @@ def load_saved_questions() -> dict[str, np.ndarray]:
     return {text: tables[id].astype(np.float32) for id, text in load_slide_questions().items()}
 
 
-def search(query: str, k: int) -> list[Hit]:
-    """Score all pages with maxsim. Only a question that isn't saved needs the model."""
+def find_decks(question: str, decks: list[str]) -> tuple[str, list[str]]:
+    """
+    Find the quarter and the year in the question. Return the question without them, and the decks to boost.
+
+    "How did revenue grow in Q2 FY27?" gives "How did revenue grow?" and ["q1_fy27", "q2_fy27"]
+    The deck before comes along because GitLab forecasts Q2 in the Q1 deck. Nothing found: no decks.
+
+    Limitation: this only knows fixed ways of writing. It misses "last quarter" or "this summer", it reads every year
+    as a fiscal year, and it doesn't know if you ask for a forecast or a result.
+    The better way: when the router picks slides, a small LLM call reads the question and returns the quarter and the
+    year as fixed options (an enum). Then we boost those decks. That costs one more request per slide question.
+    """
+    # How people write a quarter: Q4, quarter 4, quarter-4, 4th quarter, fourth quarter
+    # and a year: FY27, FY2027, fiscal year 2027, year-27, 2027, or only 27 right after a quarter (Q4 27)
+    # Each one also takes the small words in front of it, so "in the Q4" disappears completely
+    BEFORE = r"(?:\b(?:in|for|of|during) )?(?:\bthe )?"
+    QUARTER = re.compile(BEFORE + r"(?:\bQ-?|\bquarter[- ]?)([1-4])(?!\d)"
+                        r"|" + BEFORE + r"\b(first|second|third|fourth|[1-4](?:st|nd|rd|th))[- ]quarter\b", re.IGNORECASE)
+    YEAR = re.compile(BEFORE + r"(?:FY|\bfiscal(?: year)?|(?<!-)\byear)[- ]?(?:20)?(\d\d)\b"
+                    r"|" + BEFORE + r"\b20(\d\d)\b"
+                    r"|(?<=Q[1-4]) (\d\d)\b(?!%)", re.IGNORECASE)
+    NUMBERS = {"first": "1", "second": "2", "third": "3", "fourth": "4"}
+
+    # "last quarter of 2026" is Q4, but "last quarter" alone means the latest one, so we leave that
+    question = re.sub(r"\blast quarter of\b", "Q4 of", question, flags=re.IGNORECASE)
+
+    # findall gives one group per way of writing, and only one of them is filled
+    quarters = {"".join(groups).lower() for groups in QUARTER.findall(question)}
+    quarters = {NUMBERS.get(quarter, quarter[0]) for quarter in quarters}  # "second" and "2nd" become "2"
+    years = {"".join(groups) for groups in YEAR.findall(question)}
+    if not quarters and not years:
+        return question, []
+
+    # Oldest first, otherwise "the deck before" is the wrong one. "q3_fy26" sorts by 26, then by 3
+    decks = sorted(decks, key=lambda deck: (deck[-2:], deck[1]))
+    wanted = set()
+    for i, deck in enumerate(decks):
+        # quarters is set of strings of numbers 1,2,3,4 like {'1','2'}
+        # years is set of strings of last two numbers of a year like {'26'}
+        # Only a quarter in the question? Then any year is fine, and the other way around
+        if (not quarters or deck[1] in quarters) and (not years or deck[-2:] in years):
+            wanted.update(decks[max(i - 1, 0) : i + 1])  # this deck and the one before
+    if not wanted:
+        return question, []
+
+    # removing the quarter and fiscal year info from the question 
+    short = QUARTER.sub("", YEAR.sub("", question))
+    short = re.sub(r"\s+([?.,]|$)", r"\1", short)  # no space before a question mark
+    return re.sub(r"\s+", " ", short).strip(), [deck for deck in decks if deck in wanted]
+
+
+def search(query: str, k: int, boost_quarter: bool = True) -> list[Hit]:
+    """
+    Score all pages with maxsim. If the question names a quarter or a year, boost the decks of that time.
+
+    The boost is rank fusion, like in hybrid.py: score = 1 / rank among all pages + 1 / rank among the boosted pages.
+    Pages of other decks only get the first part. So they can still win, but they have to be near the top.
+    No 60 + rank here: then being in both lists always wins, and no page of another deck can reach the top 5.
+    """
+    pages = load_index()
+    boosted_decks = []
+    if boost_quarter:
+        query, boosted_decks = find_decks(query, list({page_id.split("#")[0] for page_id in pages}))
+
     question = load_saved_questions().get(query)
-    if question is None:
+    if question is None:  # not encoded on Colab, so we need the model
         question = encode_questions([query])[0].astype(np.float32)
 
-    pairs = [(float(maxsim(question, table)), page_id) for page_id, table in load_index().items()]
-    pairs.sort(key=lambda pair: pair[0], reverse=True)  # highest score first
-    return [Hit(id=page_id, score=score, rank=rank) for rank, (score, page_id) in enumerate(pairs[:k], start=1)]
+    scores = {page_id: float(maxsim(question, table)) for page_id, table in pages.items()}
+    if boosted_decks:
+        # RRF (reciprocal rank fusion) style
+        all_pages = sorted(scores, key=lambda page_id: scores[page_id], reverse=True)  # best page first
+        boosted_pages = [page_id for page_id in all_pages if page_id.split("#")[0] in boosted_decks]
+        scores = {page_id: 1 / rank for rank, page_id in enumerate(all_pages, start=1)}
+        for rank, page_id in enumerate(boosted_pages, start=1):
+            scores[page_id] += 1 / rank
+
+    best_ids = sorted(scores, key=lambda page_id: scores[page_id], reverse=True)[:k]
+    return [Hit(id=page_id, score=scores[page_id], rank=rank) for rank, page_id in enumerate(best_ids, start=1)]

@@ -3,30 +3,30 @@
   "summary": {
     "all": {
       "questions": 102,
-      "correct": 82,
-      "refused": 21,
-      "found_everything": 88,
-      "found_and_correct": 81,
-      "claims": 137,
-      "citation_precision": 0.966,
-      "citation_coverage": 0.964,
+      "correct": 84,
+      "refused": 19,
+      "found_everything": 89,
+      "found_and_correct": 83,
+      "claims": 141,
+      "citation_precision": 0.933,
+      "citation_coverage": 0.929,
       "requests": 2,
       "input_tokens": 2566,
-      "output_tokens": 99,
+      "output_tokens": 101,
       "llm_seconds": 1.27
     },
     "has an answer": {
       "questions": 93,
-      "correct": 73,
-      "refused": 12,
-      "found_everything": 79,
-      "found_and_correct": 72,
-      "claims": 137,
-      "citation_precision": 0.966,
-      "citation_coverage": 0.964,
+      "correct": 75,
+      "refused": 10,
+      "found_everything": 80,
+      "found_and_correct": 74,
+      "claims": 141,
+      "citation_precision": 0.933,
+      "citation_coverage": 0.929,
       "requests": 2,
       "input_tokens": 2612,
-      "output_tokens": 107,
+      "output_tokens": 109,
       "llm_seconds": 1.27
     },
     "exact": {
@@ -73,17 +73,17 @@
     },
     "slide_text": {
       "questions": 11,
-      "correct": 6,
-      "refused": 5,
-      "found_everything": 7,
-      "found_and_correct": 6,
-      "claims": 6,
-      "citation_precision": 1.0,
-      "citation_coverage": 1.0,
+      "correct": 8,
+      "refused": 3,
+      "found_everything": 8,
+      "found_and_correct": 8,
+      "claims": 10,
+      "citation_precision": 0.5,
+      "citation_coverage": 0.5,
       "requests": 2,
-      "input_tokens": 5640,
-      "output_tokens": 50,
-      "llm_seconds": 2.58
+      "input_tokens": 5639,
+      "output_tokens": 68,
+      "llm_seconds": 2.72
     },
     "slide_visual": {
       "questions": 11,
@@ -96,8 +96,8 @@
       "citation_coverage": 1.0,
       "requests": 2,
       "input_tokens": 5864,
-      "output_tokens": 67,
-      "llm_seconds": 2.94
+      "output_tokens": 68,
+      "llm_seconds": 3.3
     },
     "unanswerable": {
       "questions": 9,
@@ -2768,18 +2768,28 @@
         "support/workflows/downtime_credits_workflow.md#11",
         "people-group/acceptable-use-policy.md#6",
         "support/support-time-off.md#12",
-        "q3_fy27#7",
         "q2_fy27#5",
-        "q3_fy27#15"
+        "q2_fy27#17",
+        "q3_fy27#9"
       ],
       "found_everything": true,
-      "answerable": false,
-      "claims": [],
-      "correct": 0.0,
+      "answerable": true,
+      "claims": [
+        {
+          "text": "GitLab Orbit had generated 170K+ customer queries.",
+          "sources": [
+            "q2_fy27#5"
+          ],
+          "supported": [
+            0.4876295543778424
+          ]
+        }
+      ],
+      "correct": 0.7845461101074122,
       "requests": 2,
       "input_tokens": 4804,
-      "output_tokens": 17,
-      "llm_seconds": 2.43
+      "output_tokens": 67,
+      "llm_seconds": 2.72
     },
     {
       "id": "q105",
@@ -2787,9 +2797,9 @@
       "route": "slides",
       "retrieved": [
         "q2_fy27#14",
-        "q2_fy27#16",
-        "q1_fy27#16",
-        "q1_fy27#3",
+        "q2_fy27#15",
+        "q3_fy27#35",
+        "q3_fy27#26",
         "q3_fy27#23"
       ],
       "found_everything": true,
@@ -2798,18 +2808,18 @@
         {
           "text": "For every $50M of self-managed available-to-renew that converts to Flex in FY27, ~$5M of revenue that would otherwise have landed in FY27 shifts to future periods.",
           "sources": [
-            "q2_fy27#14"
+            "q3_fy27#35"
           ],
           "supported": [
-            0.9928225213949422
+            0.006130270232248087
           ]
         }
       ],
       "correct": 0.9899311606784841,
       "requests": 2,
-      "input_tokens": 5966,
+      "input_tokens": 5967,
       "output_tokens": 97,
-      "llm_seconds": 5.32
+      "llm_seconds": 2.13
     },
     {
       "id": "q107",
@@ -2846,20 +2856,20 @@
       "type": "slide_text",
       "route": "slides",
       "retrieved": [
-        "q3_fy27#30",
+        "q3_fy26#2",
         "q3_fy26#30",
+        "q4_fy26#2",
         "q3_fy26#31",
-        "q3_fy27#29",
-        "q4_fy26#32"
+        "q1_fy27#2"
       ],
       "found_everything": false,
       "answerable": false,
       "claims": [],
       "correct": 0.0,
       "requests": 2,
-      "input_tokens": 5958,
+      "input_tokens": 5955,
       "output_tokens": 17,
-      "llm_seconds": 2.99
+      "llm_seconds": 4.95
     },
     {
       "id": "q110",
@@ -2955,31 +2965,59 @@
       "type": "slide_text",
       "route": "slides",
       "retrieved": [
-        "q3_fy27#14",
         "q3_fy27#15",
-        "q3_fy27#7",
-        "q3_fy27#17",
-        "q3_fy27#18"
+        "q3_fy27#14",
+        "q2_fy27#9",
+        "q3_fy27#16",
+        "q2_fy27#7"
       ],
-      "found_everything": false,
-      "answerable": false,
-      "claims": [],
-      "correct": 0.0,
+      "found_everything": true,
+      "answerable": true,
+      "claims": [
+        {
+          "text": "Customer expansion was strongest in Americas and EMEA in Q3 FY27.",
+          "sources": [
+            "q3_fy27#16"
+          ],
+          "supported": [
+            0.2560842040277534
+          ]
+        },
+        {
+          "text": "Customer expansion was strongest in SMB performance in Q3 FY27.",
+          "sources": [
+            "q3_fy27#16"
+          ],
+          "supported": [
+            0.3171440831748854
+          ]
+        },
+        {
+          "text": "Customer expansion was strongest in the Public Sector in Q3 FY27.",
+          "sources": [
+            "q3_fy27#16"
+          ],
+          "supported": [
+            0.23478715278925955
+          ]
+        }
+      ],
+      "correct": 0.9717696505444081,
       "requests": 2,
-      "input_tokens": 5938,
-      "output_tokens": 17,
-      "llm_seconds": 2.52
+      "input_tokens": 5937,
+      "output_tokens": 166,
+      "llm_seconds": 5.01
     },
     {
       "id": "q115",
       "type": "slide_text",
       "route": "slides",
       "retrieved": [
-        "q3_fy27#32",
-        "q3_fy27#20",
         "q2_fy27#25",
-        "q3_fy26#33",
-        "q1_fy27#29"
+        "q3_fy27#32",
+        "q4_fy26#34",
+        "q2_fy27#26",
+        "q3_fy26#33"
       ],
       "found_everything": true,
       "answerable": true,
@@ -2998,66 +3036,66 @@
       "requests": 2,
       "input_tokens": 5942,
       "output_tokens": 78,
-      "llm_seconds": 2.87
+      "llm_seconds": 4.43
     },
     {
       "id": "q116",
       "type": "slide_visual",
       "route": "slides",
       "retrieved": [
-        "q3_fy27#15",
-        "q3_fy27#17",
-        "q3_fy27#7",
-        "q3_fy27#4",
-        "q3_fy27#21"
+        "q1_fy27#32",
+        "q2_fy27#28",
+        "q4_fy26#37",
+        "q3_fy27#35",
+        "q4_fy26#20"
       ],
       "found_everything": false,
       "answerable": false,
       "claims": [],
       "correct": 0.0,
       "requests": 2,
-      "input_tokens": 5944,
+      "input_tokens": 5946,
       "output_tokens": 17,
-      "llm_seconds": 5.07
+      "llm_seconds": 3.86
     },
     {
       "id": "q117",
       "type": "slide_visual",
       "route": "slides",
       "retrieved": [
-        "q3_fy27#14",
-        "q4_fy26#3",
+        "q4_fy26#37",
+        "q3_fy27#35",
         "q4_fy26#20",
-        "q3_fy26#3",
-        "q3_fy27#17"
+        "q3_fy26#36",
+        "q1_fy27#32"
       ],
       "found_everything": true,
       "answerable": true,
       "claims": [
         {
-          "text": "At the end of FY26, 155 customers brought in more than $1M in ARR.",
+          "text": "At the end of FY26, there were 155 customers generating more than $1M in ARR.",
           "sources": [
             "q4_fy26#20"
           ],
           "supported": [
-            0.9575110526046301
+            0.97139390501454
           ]
         },
         {
-          "text": "A year earlier, at the end of FY25, 123 customers brought in more than $1M in ARR.",
+          "text": "A year earlier, at the end of Q4-FY25, there were 123 customers generating more than $1M in ARR.",
           "sources": [
             "q4_fy26#20"
           ],
           "supported": [
-            0.9801650999022429
+            0.9741550107823825
           ]
         }
       ],
-      "correct": 0.9909000060558595,
+      "correct": 0.9912307097791107,
       "requests": 2,
-      "input_tokens": 5963,
-      "output_tokens": 126,
-      "llm_seconds": 5.4
+      "input_tokens": 5965,
+      "output_tokens": 131,
+      "llm_seconds": 5.12
     },
     {
       "id": "q119",
@@ -3267,11 +3305,11 @@
       "type": "slide_visual",
       "route": "slides",
       "retrieved": [
-        "q3_fy27#15",
-        "q3_fy27#14",
+        "q4_fy26#4",
+        "q3_fy27#5",
+        "q4_fy26#5",
         "q3_fy27#6",
-        "q3_fy27#17",
-        "q3_fy27#7"
+        "q1_fy27#7"
       ],
       "found_everything": true,
       "answerable": true,
@@ -3288,9 +3326,9 @@
       ],
       "correct": 0.9845943768260307,
       "requests": 2,
-      "input_tokens": 5945,
+      "input_tokens": 5942,
       "output_tokens": 73,
-      "llm_seconds": 2.16
+      "llm_seconds": 5.82
     },
     {
       "id": "q130",

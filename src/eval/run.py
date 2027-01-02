@@ -10,6 +10,7 @@ import argparse
 import json
 import statistics
 import time
+from functools import partial
 from pathlib import Path
 
 from src import bm25, colbert, cross_encoder, hybrid, semantic, slide_text, visual, weaviate_store
@@ -32,7 +33,8 @@ METHODS = {
     "slides_semantic": slide_text.search_semantic,
     "slides_hybrid": slide_text.search_hybrid,
     "slides_colbert": slide_text.search_colbert,
-    "slides_image": visual.search,  # the pages as pictures
+    "slides_image": partial(visual.search, boost_quarter=False),  # the pages as pictures
+    "slides_image_quarter": visual.search,  # the same, but the decks of the quarter in the question get a boost
 }
 HANDBOOK_TYPES = ["exact", "paraphrase", "multi"]  # the handbook questions that have an answer
 SLIDE_TYPES = ["slide_text", "slide_visual"]
