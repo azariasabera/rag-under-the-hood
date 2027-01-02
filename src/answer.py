@@ -73,7 +73,8 @@ def write_prompt(question: str, chunks: dict[str, str], page_ids: list[str]) -> 
     """chunks: from chunk id to its text. The pages themselves are sent as pictures."""
     sources = [f'<source id="{chunk_id}">\n{text}\n</source>' for chunk_id, text in chunks.items()]
     if page_ids:
-        sources.append("The pictures are slides. Their ids, in the same order: " + ", ".join(page_ids))
+        #sources.append("The pictures are slides. Their ids, in the same order: " + ", ".join(page_ids))
+        sources.append('The pictures are slides. Each one is between <slide id="..."> and </slide>.')
     return PROMPT.format(sources="\n\n".join(sources), question=question)
 
 
@@ -93,7 +94,8 @@ def answer(question: str, route: str | None = None) -> Result:
 
     texts = {chunk.id: chunk.text for chunk in load_chunks()}
     prompt = write_prompt(question, {chunk_id: texts[chunk_id] for chunk_id in chunk_ids}, page_ids)
-    images = [draw_page(page_id) for page_id in page_ids]
+    #images = [draw_page(page_id) for page_id in page_ids] #see change in llm.ask() to send the images with their ids
+    images = {page_id: draw_page(page_id) for page_id in page_ids}
 
     reply = llm.ask(os.environ["ANSWER_MODEL"], prompt, images, schema=Answer.model_json_schema())
     return Result(Answer.model_validate_json(reply.text), chunk_ids + page_ids, reply, route, routing)

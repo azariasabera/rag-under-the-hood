@@ -91,15 +91,38 @@ def reply_path(model: str, messages: list[dict], options: dict) -> Path:
     return REPLIES / f"{fingerprint}.json"
 
 
-def ask(model: str, prompt: str, images: list[Image.Image] = [], schema: dict | None = None) -> Reply:
+def ask(model: str, prompt: str, images: dict[str, Image.Image] | None = None, schema: dict | None = None) -> Reply:
     """The reply to this prompt, from the saved ones if we asked it before.
+    images: from id to picture. Each picture is sent between <slide id=...> and </slide>.
     schema: if given, the reply is JSON with these fields."""
     # One message with the text first, then the pictures:
     # {"role": "user", "content": [
     #     {"type": "text", "text": "How long is ..."},
     #     {"type": "image_url", "image_url": {"url": "data:image/png;base64,iVBOR..."}},
     # ]}
-    content = [{"type": "text", "text": prompt}] + [image_part(image) for image in images]
+    #content = [{"type": "text", "text": prompt}] + [image_part(image) for image in images]
+    #messages = [{"role": "user", "content": content}]
+    """
+    One issue with the above is the LLM might struggle to correcly associate the image ids found in prompt
+    with the actual images. So we send the text first, then for each image we send its id and the image itself.
+    {"role": "user", "content": [
+            {"type": "text", "text": "How long is ..."},
+            {"type": "text", "text": "<slide id='123'>"},
+            {"type": "image_url", "image_url": {"url": "data:image/png;base64,iVBOR..."}},
+            {"type": "text", "text": "</slide>"},
+            {"type": "text", "text": "<slide id='456'>"},
+            {"type": "image_url", "image_url": {"url": "data:image/png;base64,iVBOR..."}},
+            {"type": "text", "text": "</slide>"},
+        ]}
+    This helps the LLM better map id to image, but ofcourse adds more tokens to the content.
+    <slide> and </slide> are added bc I noticed the LLM gets confused if the id comes right 
+    before the image or after and sometimes mixes in citation.
+    """
+    content = [{"type": "text", "text": prompt}]
+    for image_id, image in (images or {}).items():
+        content.append({"type": "text", "text": f'<slide id="{image_id}">'})
+        content.append(image_part(image))
+        content.append({"type": "text", "text": "</slide>"})
     messages = [{"role": "user", "content": content}]
 
     options = {}
